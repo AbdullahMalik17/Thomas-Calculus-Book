@@ -1,0 +1,49 @@
+{
+  "id": "ch04-applications-of-derivatives/4.3-monotonic-functions-and-the-first-derivative-test/solutions/ex-72",
+  "chapter": "ch04",
+  "section": "4.3",
+  "type": "solution",
+  "title": "Determining Cubic Coefficients for Extrema at (0, 0) and (1, -1)",
+  "exerciseReference": "Section 4.3, Exercise 72",
+  "originalTopic": "Inverse Extremum Problem",
+  "difficulty": "tier3",
+  "status": "verified",
+  "tags": [
+    "cubic",
+    "parameters",
+    "local-extrema"
+  ],
+  "author": "Muhammad Abdullah Athar",
+  "problemStatement": "Find constants a, b, c, and d so that f(x) = ax^3 + bx^2 + cx + d has a local maximum at (0, 0) and a local minimum at (1, -1).",
+  "finalAnswer": "a = 2, \\; b = -3, \\; c = 0, \\; d = 0",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "title": "Use Point and Derivative Conditions at x = 0",
+      "mathExpression": "f(0) = d = 0; \\quad f'(x) = 3ax^2 + 2bx + c \\implies f'(0) = c = 0",
+      "explanation": "Passing through (0, 0) gives d = 0, and having a local extremum at x = 0 gives f'(0) = c = 0.",
+      "why": "Two coefficients are determined immediately."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Use Conditions at x = 1",
+      "mathExpression": "f(1) = a + b = -1; \\quad f'(1) = 3a + 2b = 0",
+      "explanation": "Evaluate f(1) = -1 and f'(1) = 0 with c = d = 0.",
+      "why": "Two equations in a and b."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Solve and Verify Extrema",
+      "mathExpression": "a = 2, \\; b = -3 \\implies f'(x) = 6x^2 - 6x = 6x(x - 1)",
+      "explanation": "From b = -1 - a, 3a - 2(1 + a) = 0 yields a = 2, b = -3. Since f'(x) = 6x(x - 1) changes + to - at x = 0 and - to + at x = 1, (0, 0) is indeed a local max and (1, -1) is a local min.",
+      "why": "First Derivative Test confirms both extrema."
+    }
+  ],
+  "sympyVerification": {
+    "operation": "derivative",
+    "type": "derivative",
+    "expression": "2*x**3 - 3*x**2",
+    "expected": "6*x**2 - 6*x",
+    "variable": "x"
+  }
+}

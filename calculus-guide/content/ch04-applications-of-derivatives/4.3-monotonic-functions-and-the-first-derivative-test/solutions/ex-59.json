@@ -1,0 +1,49 @@
+{
+  "id": "ch04-applications-of-derivatives/4.3-monotonic-functions-and-the-first-derivative-test/solutions/ex-59",
+  "chapter": "ch04",
+  "section": "4.3",
+  "type": "solution",
+  "title": "Local Extrema of f(x) = csc^2(x) - 2*cot(x) on (0, pi)",
+  "exerciseReference": "Section 4.3, Exercise 59",
+  "originalTopic": "First Derivative Test on Trigonometric Functions",
+  "difficulty": "tier2",
+  "status": "verified",
+  "tags": [
+    "trigonometric",
+    "open-interval",
+    "local-extrema"
+  ],
+  "author": "Muhammad Abdullah Athar",
+  "problemStatement": "Find the local extreme values of f(x) = csc^2 x - 2*cot x on (0, pi) and where they occur.",
+  "finalAnswer": "\\text{Local Min: } 0 \\text{ at } x = \\pi/4; \\; \\text{No Local Max}",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "title": "Simplify or Differentiate",
+      "mathExpression": "f'(x) = -2\\csc^2 x \\cot x + 2\\csc^2 x = 2\\csc^2 x(1 - \\cot x)",
+      "explanation": "Differentiate csc^2 x and -2*cot x, then factor 2*csc^2 x.",
+      "why": "Note also f(x) = (cot x - 1)^2, making the minimum 0 immediately visible."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Find Critical Point and Sign",
+      "mathExpression": "1 - \\cot x = 0 \\implies x = \\frac{\\pi}{4}; \\quad (0, \\frac{\\pi}{4}): (-), \\; (\\frac{\\pi}{4}, \\pi): (+)",
+      "explanation": "For 0 < x < pi/4, cot x > 1 so f' < 0; for pi/4 < x < pi, cot x < 1 so f' > 0.",
+      "why": "csc^2 x > 0 on (0, pi)."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Evaluate Local Extremum",
+      "mathExpression": "f\\left(\\frac{\\pi}{4}\\right) = 2 - 2 = 0 \\text{ (Local Min)}",
+      "explanation": "Open interval (0, pi) has no endpoints; f(x) -> inf as x -> 0^+ or pi^-.",
+      "why": "First Derivative Test."
+    }
+  ],
+  "sympyVerification": {
+    "operation": "derivative",
+    "type": "derivative",
+    "expression": "csc(x)**2 - 2*cot(x)",
+    "expected": "2*csc(x)**2*(1 - cot(x))",
+    "variable": "x"
+  }
+}

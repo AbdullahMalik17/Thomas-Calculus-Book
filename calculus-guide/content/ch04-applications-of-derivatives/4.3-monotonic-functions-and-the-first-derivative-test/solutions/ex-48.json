@@ -1,0 +1,49 @@
+{
+  "id": "ch04-applications-of-derivatives/4.3-monotonic-functions-and-the-first-derivative-test/solutions/ex-48",
+  "chapter": "ch04",
+  "section": "4.3",
+  "type": "solution",
+  "title": "Monotonic Cubic k(x) = x^3 + 3x^2 + 3x + 1 on (-inf, 0]",
+  "exerciseReference": "Section 4.3, Exercise 48",
+  "originalTopic": "Extrema on Half-Open Intervals",
+  "difficulty": "tier1",
+  "status": "verified",
+  "tags": [
+    "cubic",
+    "restricted-domain",
+    "monotonic"
+  ],
+  "author": "Muhammad Abdullah Athar",
+  "problemStatement": "For k(x) = x^3 + 3x^2 + 3x + 1 on (-inf, 0], find (a) all local extreme values and (b) any absolute extreme values.",
+  "finalAnswer": "\\text{(a) Local Max: } 1 \\text{ at } x = 0; \\; \\text{(b) Abs Max: } 1 \\text{ at } x = 0; \\; \\text{No Abs Min}",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "title": "Differentiate and Factor",
+      "mathExpression": "k'(x) = 3x^2 + 6x + 3 = 3(x + 1)^2 \\ge 0",
+      "explanation": "Factor out 3 to get 3(x + 1)^2.",
+      "why": "k'(x) = 0 at x = -1."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Monotonicity on (-inf, 0]",
+      "mathExpression": "k'(x) > 0 \\text{ on } (-\\infty, -1) \\text{ and } (-1, 0)",
+      "explanation": "k is strictly increasing on (-inf, 0], so no extremum occurs at x = -1.",
+      "why": "No sign change in k'."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Endpoint Extremum",
+      "mathExpression": "k(0) = 1 \\text{ (Local & Abs Max)}; \\quad \\text{No Abs Min (} k(x) \\to -\\infty\\text{)}",
+      "explanation": "Right endpoint x = 0 is the absolute maximum.",
+      "why": "Strictly increasing function on (-inf, 0]."
+    }
+  ],
+  "sympyVerification": {
+    "operation": "derivative",
+    "type": "derivative",
+    "expression": "x**3 + 3*x**2 + 3*x + 1",
+    "expected": "3*x**2 + 6*x + 3",
+    "variable": "x"
+  }
+}

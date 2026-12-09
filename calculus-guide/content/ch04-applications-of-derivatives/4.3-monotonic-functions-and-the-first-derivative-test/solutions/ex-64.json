@@ -1,0 +1,49 @@
+{
+  "id": "ch04-applications-of-derivatives/4.3-monotonic-functions-and-the-first-derivative-test/solutions/ex-64",
+  "chapter": "ch04",
+  "section": "4.3",
+  "type": "solution",
+  "title": "Endpoint Local Extrema of h(theta) = 5*sin(theta/2) on [0, pi]",
+  "exerciseReference": "Section 4.3, Exercise 64",
+  "originalTopic": "Endpoint Extrema via Derivative Sign",
+  "difficulty": "tier3",
+  "status": "verified",
+  "tags": [
+    "trigonometric",
+    "endpoints",
+    "theory"
+  ],
+  "author": "Muhammad Abdullah Athar",
+  "problemStatement": "Show that h(theta) = 5*sin(theta/2) on [0, pi] has local extreme values at theta = 0 and theta = pi, and classify each extremum.",
+  "finalAnswer": "\\text{Local Min: } 0 \\text{ at } \\theta = 0; \\; \\text{Local Max: } 5 \\text{ at } \\theta = \\pi",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "title": "Differentiate h(theta)",
+      "mathExpression": "h'(\\theta) = \\frac{5}{2}\\cos\\left(\\frac{\\theta}{2}\\right)",
+      "explanation": "Apply the chain rule.",
+      "why": "Check the sign of h' on (0, pi)."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Check Sign on (0, pi)",
+      "mathExpression": "0 < \\frac{\\theta}{2} < \\frac{\\pi}{2} \\implies \\cos\\left(\\frac{\\theta}{2}\\right) > 0 \\implies h'(\\theta) > 0",
+      "explanation": "h is strictly increasing on [0, pi].",
+      "why": "Positive derivative on (0, pi) implies h rises across the entire interval."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Classify Endpoint Extrema",
+      "mathExpression": "h(0) = 0 \\text{ (Local & Abs Min)}; \\quad h(\\pi) = 5 \\text{ (Local & Abs Max)}",
+      "explanation": "Left endpoint theta = 0 is a local minimum; right endpoint theta = pi is a local maximum.",
+      "why": "Endpoint behavior of strictly increasing functions."
+    }
+  ],
+  "sympyVerification": {
+    "operation": "derivative",
+    "type": "derivative",
+    "expression": "5*sin(theta/2)",
+    "expected": "5*cos(theta/2)/2",
+    "variable": "theta"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "id": "ch04-applications-of-derivatives/4.3-monotonic-functions-and-the-first-derivative-test/solutions/ex-42",
+  "chapter": "ch04",
+  "section": "4.3",
+  "type": "solution",
+  "title": "Extrema of f(x) = (x + 1)^2 on (-inf, 0]",
+  "exerciseReference": "Section 4.3, Exercise 42",
+  "originalTopic": "Extrema on Half-Open Intervals",
+  "difficulty": "tier1",
+  "status": "verified",
+  "tags": [
+    "quadratic",
+    "restricted-domain",
+    "local-extrema",
+    "absolute-extrema"
+  ],
+  "author": "Muhammad Abdullah Athar",
+  "problemStatement": "For f(x) = (x + 1)^2 on (-inf, 0], find (a) all local extreme values and (b) any absolute extreme values.",
+  "finalAnswer": "\\text{(a) Local Min: } 0 \\text{ at } x = -1; \\; \\text{Local Max: } 1 \\text{ at } x = 0; \\; \\text{(b) Abs Min: } 0 \\text{ at } x = -1; \\; \\text{No Abs Max}",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "title": "Differentiate",
+      "mathExpression": "f'(x) = 2(x + 1) = 0 \\implies x = -1 \\in (-\\infty, 0)",
+      "explanation": "Differentiate and locate the interior critical point.",
+      "why": "x = -1 is inside (-inf, 0)."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Sign Analysis",
+      "mathExpression": "(-\\infty, -1): f' < 0; \\quad (-1, 0): f' > 0",
+      "explanation": "Local min 0 at x = -1; local max 1 at right endpoint x = 0.",
+      "why": "Decreasing then increasing on (-inf, 0]."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Absolute Extrema",
+      "mathExpression": "\\text{Abs Min} = 0 \\text{ at } x = -1; \\quad \\text{No Abs Max (} f(x) \\to \\infty \\text{ as } x \\to -\\infty\\text{)}",
+      "explanation": "f(x) >= 0 everywhere and is unbounded above as x -> -inf.",
+      "why": "Global behavior on (-inf, 0]."
+    }
+  ],
+  "sympyVerification": {
+    "operation": "derivative",
+    "type": "derivative",
+    "expression": "(x + 1)**2",
+    "expected": "2*(x + 1)",
+    "variable": "x"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "id": "ch04-applications-of-derivatives/4.3-monotonic-functions-and-the-first-derivative-test/solutions/ex-40",
+  "chapter": "ch04",
+  "section": "4.3",
+  "type": "solution",
+  "title": "Fractional Power Function k(x) = x^(2/3)(x^2 - 4)",
+  "exerciseReference": "Section 4.3, Exercise 40",
+  "originalTopic": "First Derivative Test with Fractional Exponents",
+  "difficulty": "tier2",
+  "status": "verified",
+  "tags": [
+    "fractional-exponent",
+    "cusp",
+    "local-extrema",
+    "absolute-extrema"
+  ],
+  "author": "Muhammad Abdullah Athar",
+  "problemStatement": "Find the open intervals of increase and decrease and all local and absolute extrema for k(x) = x^(2/3)(x^2 - 4).",
+  "finalAnswer": "\\text{Inc: } (-1, 0) \\cup (1, \\infty), \\; \\text{Dec: } (-\\infty, -1) \\cup (0, 1); \\; \\text{Abs/Local Min: } -3 \\text{ at } x = \\pm 1; \\; \\text{Local Max: } 0 \\text{ at } x = 0; \\; \\text{No Abs Max}",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "title": "Expand and Differentiate",
+      "mathExpression": "k(x) = x^{8/3} - 4x^{2/3} \\implies k'(x) = \\frac{8}{3}x^{5/3} - \\frac{8}{3}x^{-1/3} = \\frac{8(x^2 - 1)}{3x^{1/3}}",
+      "explanation": "Distribute and differentiate term by term.",
+      "why": "Critical points: x = -1, 0, 1."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Sign Analysis",
+      "mathExpression": "(-\\infty, -1): (-); \\; (-1, 0): (+); \\; (0, 1): (-); \\; (1, \\infty): (+)",
+      "explanation": "Test x = -2, -1/2, 1/2, 2.",
+      "why": "Sign changes at -1, 0, and 1."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Evaluate Extrema",
+      "mathExpression": "k(\\pm 1) = -3 \\text{ (Local & Abs Min)}; \\quad k(0) = 0 \\text{ (Local Max)}",
+      "explanation": "As |x| -> inf, k(x) -> inf, so -3 is the global minimum and there is no global maximum.",
+      "why": "First Derivative Test and symmetry."
+    }
+  ],
+  "sympyVerification": {
+    "operation": "derivative",
+    "type": "derivative",
+    "expression": "x**(8/3) - 4*x**(2/3)",
+    "expected": "8*(x**2 - 1)/(3*x**(1/3))",
+    "variable": "x"
+  }
+}

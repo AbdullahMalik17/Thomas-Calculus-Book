@@ -1,0 +1,49 @@
+{
+  "id": "ch04-applications-of-derivatives/4.3-monotonic-functions-and-the-first-derivative-test/solutions/ex-55",
+  "chapter": "ch04",
+  "section": "4.3",
+  "type": "solution",
+  "title": "Local Extrema of f(x) = sqrt(3)*cos(x) + sin(x) on [0, 2pi]",
+  "exerciseReference": "Section 4.3, Exercise 55",
+  "originalTopic": "First Derivative Test on Trigonometric Functions",
+  "difficulty": "tier2",
+  "status": "verified",
+  "tags": [
+    "trigonometric",
+    "closed-interval",
+    "local-extrema"
+  ],
+  "author": "Muhammad Abdullah Athar",
+  "problemStatement": "Find all local extreme values of f(x) = sqrt(3)*cos x + sin x on [0, 2*pi] and where they occur.",
+  "finalAnswer": "\\text{Local Max: } 2 \\text{ at } x = \\pi/6, \\; \\sqrt{3} \\text{ at } x = 2\\pi; \\; \\text{Local Min: } \\sqrt{3} \\text{ at } x = 0, \\; -2 \\text{ at } x = 7\\pi/6",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "title": "Differentiate and Solve",
+      "mathExpression": "f'(x) = -\\sqrt{3}\\sin x + \\cos x = 0 \\implies \\tan x = \\frac{1}{\\sqrt{3}} \\implies x = \\frac{\\pi}{6}, \\frac{7\\pi}{6}",
+      "explanation": "Solve tan x = 1/sqrt(3) in (0, 2*pi).",
+      "why": "Interior critical points."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Sign Analysis",
+      "mathExpression": "(0, \\frac{\\pi}{6}): (+); \\; (\\frac{\\pi}{6}, \\frac{7\\pi}{6}): (-); \\; (\\frac{7\\pi}{6}, 2\\pi): (+)",
+      "explanation": "Test x = 0 (f'(0) = 1 > 0), x = pi/2 (f'(pi/2) = -sqrt(3) < 0).",
+      "why": "Sign chart on [0, 2*pi]."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Evaluate Local Extrema",
+      "mathExpression": "f(0) = \\sqrt{3} \\text{ (Min)}, \\; f(\\tfrac{\\pi}{6}) = 2 \\text{ (Max)}, \\; f(\\tfrac{7\\pi}{6}) = -2 \\text{ (Min)}, \\; f(2\\pi) = \\sqrt{3} \\text{ (Max)}",
+      "explanation": "Evaluate f at critical points and endpoints.",
+      "why": "First Derivative Test."
+    }
+  ],
+  "sympyVerification": {
+    "operation": "derivative",
+    "type": "derivative",
+    "expression": "sqrt(3)*cos(x) + sin(x)",
+    "expected": "-sqrt(3)*sin(x) + cos(x)",
+    "variable": "x"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "id": "ch04-applications-of-derivatives/4.3-monotonic-functions-and-the-first-derivative-test/solutions/ex-09",
+  "chapter": "ch04",
+  "section": "4.3",
+  "type": "solution",
+  "title": "Derivative with Negative Second-Power Term",
+  "exerciseReference": "Section 4.3, Exercise 9",
+  "originalTopic": "Monotonicity and First Derivative Test from f'(x)",
+  "difficulty": "tier1",
+  "status": "verified",
+  "tags": [
+    "rational-derivative",
+    "critical-points",
+    "first-derivative-test"
+  ],
+  "author": "Muhammad Abdullah Athar",
+  "problemStatement": "Given f'(x) = 1 - 4/x^2 for x != 0 (not in the domain of f), find (a) critical points, (b) open intervals of increase and decrease, and (c) local extrema locations.",
+  "finalAnswer": "\\text{(a) } x = -2, 2; \\; \\text{(b) Inc: } (-\\infty, -2) \\cup (2, \\infty), \\; \\text{Dec: } (-2, 0) \\cup (0, 2); \\; \\text{(c) Local Max at } x = -2, \\; \\text{Local Min at } x = 2",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "title": "Rewrite and Solve f'(x) = 0",
+      "mathExpression": "1 - \\frac{4}{x^2} = \\frac{x^2 - 4}{x^2} = 0 \\implies x = -2, \\; x = 2",
+      "explanation": "Combine over a common denominator x^2 and set the numerator to zero. x = 0 is not in the domain.",
+      "why": "Factoring reveals both critical points cleanly."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Sign Analysis",
+      "mathExpression": "(-\\infty, -2): (+); \\; (-2, 0): (-); \\; (0, 2): (-); \\; (2, \\infty): (+)",
+      "explanation": "Since x^2 > 0 for all x != 0, the sign of f'(x) equals the sign of x^2 - 4.",
+      "why": "Test intervals around x = -2, 0, 2."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Classify Extrema",
+      "mathExpression": "x = -2: (+ \\to -) \\text{ Local Max}; \\; x = 2: (- \\to +) \\text{ Local Min}",
+      "explanation": "f' changes + to - at x = -2 and - to + at x = 2.",
+      "why": "First Derivative Test."
+    }
+  ],
+  "sympyVerification": {
+    "operation": "algebraic_equivalence",
+    "type": "algebraic_equivalence",
+    "expression": "1 - 4/x**2",
+    "expected": "(x - 2)*(x + 2)/x**2",
+    "variable": "x"
+  }
+}

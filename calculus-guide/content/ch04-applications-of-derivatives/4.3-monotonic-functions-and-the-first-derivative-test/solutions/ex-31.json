@@ -1,0 +1,50 @@
+{
+  "id": "ch04-applications-of-derivatives/4.3-monotonic-functions-and-the-first-derivative-test/solutions/ex-31",
+  "chapter": "ch04",
+  "section": "4.3",
+  "type": "solution",
+  "title": "Radical Function f(x) = x - 6*sqrt(x - 1)",
+  "exerciseReference": "Section 4.3, Exercise 31",
+  "originalTopic": "First Derivative Test on Radical Functions",
+  "difficulty": "tier2",
+  "status": "verified",
+  "tags": [
+    "radical",
+    "domain",
+    "monotonicity",
+    "absolute-extrema"
+  ],
+  "author": "Muhammad Abdullah Athar",
+  "problemStatement": "Find the open intervals of increase and decrease and all local and absolute extrema for f(x) = x - 6*sqrt(x - 1).",
+  "finalAnswer": "\\text{Inc: } (10, \\infty), \\; \\text{Dec: } (1, 10); \\; \\text{Local Max: } 1 \\text{ at } x = 1; \\; \\text{Local & Abs Min: } -8 \\text{ at } x = 10; \\; \\text{No Abs Max}",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "title": "Determine Domain and Derivative",
+      "mathExpression": "\\text{Domain: } [1, \\infty); \\quad f'(x) = 1 - \\frac{3}{\\sqrt{x - 1}}",
+      "explanation": "Require x - 1 >= 0 for the square root, then differentiate.",
+      "why": "Domain boundary x = 1 must be checked for endpoint extrema."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Find Critical Point and Sign Chart",
+      "mathExpression": "f'(x) = 0 \\implies \\sqrt{x - 1} = 3 \\implies x = 10; \\quad (1, 10): (-), \\; (10, \\infty): (+)",
+      "explanation": "Test x = 2 (f'(2) = -2 < 0) and x = 17 (f'(17) = 1/4 > 0).",
+      "why": "f decreases on (1, 10) and increases on (10, inf)."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Evaluate Extrema",
+      "mathExpression": "f(1) = 1 \\text{ (Local Max at endpoint)}; \\quad f(10) = 10 - 18 = -8 \\text{ (Local & Abs Min)}",
+      "explanation": "Since f(x) -> inf as x -> inf, there is no absolute maximum.",
+      "why": "Endpoint and interior extrema."
+    }
+  ],
+  "sympyVerification": {
+    "operation": "derivative",
+    "type": "derivative",
+    "expression": "x - 6*sqrt(x - 1)",
+    "expected": "1 - 3/sqrt(x - 1)",
+    "variable": "x"
+  }
+}

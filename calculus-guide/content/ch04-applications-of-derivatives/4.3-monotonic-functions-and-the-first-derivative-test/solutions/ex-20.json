@@ -1,0 +1,49 @@
+{
+  "id": "ch04-applications-of-derivatives/4.3-monotonic-functions-and-the-first-derivative-test/solutions/ex-20",
+  "chapter": "ch04",
+  "section": "4.3",
+  "type": "solution",
+  "title": "Monotonicity and Extrema of g(t) = -3t^2 + 9t + 5",
+  "exerciseReference": "Section 4.3, Exercise 20",
+  "originalTopic": "First Derivative Test on Quadratic Functions",
+  "difficulty": "tier1",
+  "status": "verified",
+  "tags": [
+    "quadratic",
+    "monotonicity",
+    "first-derivative-test"
+  ],
+  "author": "Muhammad Abdullah Athar",
+  "problemStatement": "Determine the open intervals of increase and decrease and any local or absolute extreme values of g(t) = -3t^2 + 9t + 5.",
+  "finalAnswer": "\\text{Inc: } (-\\infty, 3/2), \\; \\text{Dec: } (3/2, \\infty); \\; \\text{Local & Abs Max: } 47/4 \\text{ at } t = 3/2; \\; \\text{No Min}",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "title": "Compute Derivative",
+      "mathExpression": "g'(t) = -6t + 9 = 0 \\implies t = \\frac{3}{2}",
+      "explanation": "Differentiate g(t) and solve g'(t) = 0.",
+      "why": "Locate the unique critical point."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Analyze Sign of g'",
+      "mathExpression": "(-\\infty, 3/2): g'(t) > 0; \\quad (3/2, \\infty): g'(t) < 0",
+      "explanation": "g is increasing on (-inf, 3/2) and decreasing on (3/2, inf).",
+      "why": "Monotonicity follows from the sign of g'."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Compute Maximum Value",
+      "mathExpression": "g\\left(\\frac{3}{2}\\right) = -3\\left(\\frac{9}{4}\\right) + \\frac{27}{2} + 5 = \\frac{47}{4}",
+      "explanation": "Local and absolute maximum of 47/4 at t = 3/2; no minimum exists.",
+      "why": "Global maximum for a downward-opening parabola."
+    }
+  ],
+  "sympyVerification": {
+    "operation": "derivative",
+    "type": "derivative",
+    "expression": "-3*t**2 + 9*t + 5",
+    "expected": "-6*t + 9",
+    "variable": "t"
+  }
+}

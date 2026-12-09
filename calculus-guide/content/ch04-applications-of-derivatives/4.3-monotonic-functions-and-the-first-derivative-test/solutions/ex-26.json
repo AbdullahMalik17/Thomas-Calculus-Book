@@ -1,0 +1,49 @@
+{
+  "id": "ch04-applications-of-derivatives/4.3-monotonic-functions-and-the-first-derivative-test/solutions/ex-26",
+  "chapter": "ch04",
+  "section": "4.3",
+  "type": "solution",
+  "title": "Monotonicity of Shifted Cubic h(r) = (r + 7)^3",
+  "exerciseReference": "Section 4.3, Exercise 26",
+  "originalTopic": "Critical Point Without Extremum",
+  "difficulty": "tier1",
+  "status": "verified",
+  "tags": [
+    "cubic",
+    "critical-point",
+    "no-extrema"
+  ],
+  "author": "Muhammad Abdullah Athar",
+  "problemStatement": "Find the open intervals of increase and decrease and all local and absolute extreme values of h(r) = (r + 7)^3.",
+  "finalAnswer": "\\text{Inc: } (-\\infty, -7) \\text{ and } (-7, \\infty) \\text{ (increasing on } \\mathbb{R}\\text{)}; \\; \\text{No Local or Absolute Extrema}",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "title": "Differentiate",
+      "mathExpression": "h'(r) = 3(r + 7)^2 = 0 \\implies r = -7",
+      "explanation": "Apply the chain rule and solve h'(r) = 0.",
+      "why": "r = -7 is the sole critical point."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Sign Analysis",
+      "mathExpression": "h'(r) = 3(r + 7)^2 > 0 \\text{ for all } r \\ne -7",
+      "explanation": "h'(r) is positive on both (-inf, -7) and (-7, inf).",
+      "why": "A squared factor does not change sign across its root."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Classify Extrema",
+      "mathExpression": "\\text{No sign change at } r = -7 \\implies \\text{no local or absolute extrema}",
+      "explanation": "h increases through r = -7 without turning.",
+      "why": "First Derivative Test requires a sign change for a local extremum."
+    }
+  ],
+  "sympyVerification": {
+    "operation": "derivative",
+    "type": "derivative",
+    "expression": "(r + 7)**3",
+    "expected": "3*(r + 7)**2",
+    "variable": "r"
+  }
+}

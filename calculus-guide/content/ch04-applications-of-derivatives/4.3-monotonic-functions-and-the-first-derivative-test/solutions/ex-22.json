@@ -1,0 +1,49 @@
+{
+  "id": "ch04-applications-of-derivatives/4.3-monotonic-functions-and-the-first-derivative-test/solutions/ex-22",
+  "chapter": "ch04",
+  "section": "4.3",
+  "type": "solution",
+  "title": "Monotonicity and Extrema of h(x) = 2x^3 - 18x",
+  "exerciseReference": "Section 4.3, Exercise 22",
+  "originalTopic": "First Derivative Test on Cubic Polynomials",
+  "difficulty": "tier1",
+  "status": "verified",
+  "tags": [
+    "cubic",
+    "monotonicity",
+    "first-derivative-test"
+  ],
+  "author": "Muhammad Abdullah Athar",
+  "problemStatement": "Find the open intervals of increase and decrease and all local and absolute extreme values of h(x) = 2x^3 - 18x.",
+  "finalAnswer": "\\text{Inc: } (-\\infty, -\\sqrt{3}) \\cup (\\sqrt{3}, \\infty), \\; \\text{Dec: } (-\\sqrt{3}, \\sqrt{3}); \\; \\text{Local Max: } 12\\sqrt{3} \\text{ at } -\\sqrt{3}; \\; \\text{Local Min: } -12\\sqrt{3} \\text{ at } \\sqrt{3}; \\; \\text{No Abs Extrema}",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "title": "Find Critical Points",
+      "mathExpression": "h'(x) = 6x^2 - 18 = 6(x^2 - 3) = 0 \\implies x = \\pm\\sqrt{3}",
+      "explanation": "Differentiate and solve 6x^2 - 18 = 0.",
+      "why": "Critical points are -sqrt(3) and sqrt(3)."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Sign Analysis",
+      "mathExpression": "(-\\infty, -\\sqrt{3}): (+); \\quad (-\\sqrt{3}, \\sqrt{3}): (-); \\quad (\\sqrt{3}, \\infty): (+)",
+      "explanation": "Test x = -2, 0, 2.",
+      "why": "Determine intervals of increase and decrease."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Evaluate Local Extrema",
+      "mathExpression": "h(-\\sqrt{3}) = 12\\sqrt{3} \\text{ (Local Max)}; \\quad h(\\sqrt{3}) = -12\\sqrt{3} \\text{ (Local Min)}",
+      "explanation": "No absolute extrema since lim_{x -> +-inf} h(x) = +-inf.",
+      "why": "First Derivative Test and end-behavior check."
+    }
+  ],
+  "sympyVerification": {
+    "operation": "derivative",
+    "type": "derivative",
+    "expression": "2*x**3 - 18*x",
+    "expected": "6*x**2 - 18",
+    "variable": "x"
+  }
+}

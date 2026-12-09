@@ -1,0 +1,50 @@
+{
+  "id": "ch04-applications-of-derivatives/4.3-monotonic-functions-and-the-first-derivative-test/solutions/ex-28",
+  "chapter": "ch04",
+  "section": "4.3",
+  "type": "solution",
+  "title": "Quartic Polynomial g(x) = x^4 - 4x^3 + 4x^2",
+  "exerciseReference": "Section 4.3, Exercise 28",
+  "originalTopic": "First Derivative Test on Quartic Polynomials",
+  "difficulty": "tier1",
+  "status": "verified",
+  "tags": [
+    "quartic",
+    "monotonicity",
+    "local-extrema",
+    "absolute-extrema"
+  ],
+  "author": "Muhammad Abdullah Athar",
+  "problemStatement": "Determine the open intervals of increase and decrease and all local and absolute extrema for g(x) = x^4 - 4x^3 + 4x^2.",
+  "finalAnswer": "\\text{Inc: } (0, 1) \\cup (2, \\infty), \\; \\text{Dec: } (-\\infty, 0) \\cup (1, 2); \\; \\text{Abs/Local Min: } 0 \\text{ at } x = 0, 2; \\; \\text{Local Max: } 1 \\text{ at } x = 1; \\; \\text{No Abs Max}",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "title": "Differentiate and Factor",
+      "mathExpression": "g'(x) = 4x^3 - 12x^2 + 8x = 4x(x - 1)(x - 2) = 0 \\implies x = 0, 1, 2",
+      "explanation": "Factor 4x and the remaining quadratic.",
+      "why": "Critical points at x = 0, 1, 2."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Sign Chart",
+      "mathExpression": "(-\\infty, 0): (-); \\; (0, 1): (+); \\; (1, 2): (-); \\; (2, \\infty): (+)",
+      "explanation": "Test x = -1, 1/2, 3/2, 3.",
+      "why": "Sign of g' alternates across the three simple roots."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Evaluate Extrema",
+      "mathExpression": "g(0) = 0, \\; g(2) = 0 \\text{ (Local & Abs Min)}; \\quad g(1) = 1 \\text{ (Local Max)}",
+      "explanation": "Note g(x) = x^2(x - 2)^2 >= 0, confirming 0 is the global minimum and g is unbounded above.",
+      "why": "First Derivative Test and global non-negativity."
+    }
+  ],
+  "sympyVerification": {
+    "operation": "derivative",
+    "type": "derivative",
+    "expression": "x**4 - 4*x**3 + 4*x**2",
+    "expected": "4*x**3 - 12*x**2 + 8*x",
+    "variable": "x"
+  }
+}

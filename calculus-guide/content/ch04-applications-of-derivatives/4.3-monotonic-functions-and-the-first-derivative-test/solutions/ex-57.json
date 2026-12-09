@@ -1,0 +1,49 @@
+{
+  "id": "ch04-applications-of-derivatives/4.3-monotonic-functions-and-the-first-derivative-test/solutions/ex-57",
+  "chapter": "ch04",
+  "section": "4.3",
+  "type": "solution",
+  "title": "Local Extrema of f(x) = x/2 - 2*sin(x/2) on [0, 2pi]",
+  "exerciseReference": "Section 4.3, Exercise 57",
+  "originalTopic": "First Derivative Test on Trigonometric Functions",
+  "difficulty": "tier2",
+  "status": "verified",
+  "tags": [
+    "trigonometric",
+    "closed-interval",
+    "local-extrema"
+  ],
+  "author": "Muhammad Abdullah Athar",
+  "problemStatement": "Find all local extreme values of f(x) = x/2 - 2*sin(x/2) on [0, 2*pi] and where they occur.",
+  "finalAnswer": "\\text{Local Max: } 0 \\text{ at } x = 0, \\; \\pi \\text{ at } x = 2\\pi; \\; \\text{Local Min: } \\frac{\\pi}{3} - \\sqrt{3} \\text{ at } x = \\frac{2\\pi}{3}",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "title": "Differentiate and Solve",
+      "mathExpression": "f'(x) = \\frac{1}{2} - \\cos\\left(\\frac{x}{2}\\right) = 0 \\implies \\cos\\left(\\frac{x}{2}\\right) = \\frac{1}{2} \\implies \\frac{x}{2} = \\frac{\\pi}{3} \\implies x = \\frac{2\\pi}{3}",
+      "explanation": "For 0 <= x/2 <= pi, cos(x/2) = 1/2 gives x/2 = pi/3.",
+      "why": "Unique interior critical point x = 2pi/3."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Sign Analysis",
+      "mathExpression": "(0, \\frac{2\\pi}{3}): (-); \\quad (\\frac{2\\pi}{3}, 2\\pi): (+)",
+      "explanation": "At x = 0, f'(0) = -1/2 < 0; at x = pi, f'(pi) = 1/2 > 0.",
+      "why": "f decreases then increases."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Evaluate Local Extrema",
+      "mathExpression": "f(0) = 0 \\text{ (Max)}, \\; f(\\tfrac{2\\pi}{3}) = \\frac{\\pi}{3} - \\sqrt{3} \\text{ (Min)}, \\; f(2\\pi) = \\pi \\text{ (Max)}",
+      "explanation": "Evaluate at endpoints and critical point.",
+      "why": "Closed-interval extrema."
+    }
+  ],
+  "sympyVerification": {
+    "operation": "derivative",
+    "type": "derivative",
+    "expression": "x/2 - 2*sin(x/2)",
+    "expected": "Rational(1,2) - cos(x/2)",
+    "variable": "x"
+  }
+}

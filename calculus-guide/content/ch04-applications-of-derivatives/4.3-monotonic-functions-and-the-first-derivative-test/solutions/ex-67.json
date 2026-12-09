@@ -1,0 +1,36 @@
+{
+  "id": "ch04-applications-of-derivatives/4.3-monotonic-functions-and-the-first-derivative-test/solutions/ex-67",
+  "chapter": "ch04",
+  "section": "4.3",
+  "type": "solution",
+  "title": "Sketching Continuous g(x) with Slope Limits at x = 2",
+  "exerciseReference": "Section 4.3, Exercise 67",
+  "originalTopic": "Corners, Cusps, and One-Sided Derivatives",
+  "difficulty": "tier3",
+  "status": "verified",
+  "tags": [
+    "curve-sketching",
+    "cusp",
+    "corner",
+    "one-sided-derivative"
+  ],
+  "author": "Muhammad Abdullah Athar",
+  "problemStatement": "Describe the graph of a continuous function y = g(x) with g(2) = 2 satisfying: (a) 0 < g' < 1 for x < 2 with g'(x) -> 1^- as x -> 2^-, and -1 < g' < 0 for x > 2 with g'(x) -> -1^+ as x -> 2^+; (b) g' < 0 for x < 2 with g'(x) -> -inf as x -> 2^-, and g' > 0 for x > 2 with g'(x) -> +inf as x -> 2^+.",
+  "finalAnswer": "\\text{(a) Corner peak at } (2, 2) \\text{ (local max, slopes } \\pm 1\\text{)}; \\; \\text{(b) Downward cusp at } (2, 2) \\text{ (local min, vertical tangent)}",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "title": "Analyze Part (a): Corner at (2, 2)",
+      "mathExpression": "g(x) = 2 - |x - 2| \\text{ (or curved } 2 - \\ln(1 + |x - 2|)\\text{)}",
+      "explanation": "Using g(x) = 2 - ln(1 + |x - 2|), we have g(2) = 2, 0 < g'(x) < 1 for x < 2 approaching 1, and -1 < g'(x) < 0 for x > 2 approaching -1.",
+      "why": "Opposite finite one-sided derivative limits form a sharp corner (local maximum)."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Analyze Part (b): Vertical Cusp at (2, 2)",
+      "mathExpression": "g(x) = 2 + (x - 2)^{2/3}",
+      "explanation": "Here g(2) = 2, g'(x) = (2/3)(x - 2)^(-1/3) < 0 for x < 2 (approaching -inf) and > 0 for x > 2 (approaching +inf).",
+      "why": "Infinite one-sided derivatives of opposite signs form a downward-pointing cusp (local minimum)."
+    }
+  ]
+}

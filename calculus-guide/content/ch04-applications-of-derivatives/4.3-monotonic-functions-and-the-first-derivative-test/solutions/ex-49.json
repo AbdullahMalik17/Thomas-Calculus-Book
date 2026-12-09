@@ -1,0 +1,50 @@
+{
+  "id": "ch04-applications-of-derivatives/4.3-monotonic-functions-and-the-first-derivative-test/solutions/ex-49",
+  "chapter": "ch04",
+  "section": "4.3",
+  "type": "solution",
+  "title": "Semicircle Function f(x) = sqrt(25 - x^2) on [-5, 5]",
+  "exerciseReference": "Section 4.3, Exercise 49",
+  "originalTopic": "Extrema on Closed Intervals",
+  "difficulty": "tier2",
+  "status": "verified",
+  "tags": [
+    "radical",
+    "closed-interval",
+    "local-extrema",
+    "absolute-extrema"
+  ],
+  "author": "Muhammad Abdullah Athar",
+  "problemStatement": "For f(x) = sqrt(25 - x^2) on [-5, 5], find (a) all local extreme values and (b) any absolute extreme values.",
+  "finalAnswer": "\\text{(a) Local Max: } 5 \\text{ at } x = 0; \\; \\text{Local Min: } 0 \\text{ at } x = \\pm 5; \\; \\text{(b) Abs Max: } 5 \\text{ at } x = 0; \\; \\text{Abs Min: } 0 \\text{ at } x = \\pm 5",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "title": "Differentiate on (-5, 5)",
+      "mathExpression": "f'(x) = \\frac{-x}{\\sqrt{25 - x^2}} = 0 \\implies x = 0",
+      "explanation": "Apply the chain rule for -5 < x < 5.",
+      "why": "Interior critical point is x = 0; endpoints are x = -5 and x = 5."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Sign Analysis",
+      "mathExpression": "(-5, 0): f' > 0 \\text{ (Inc)}; \\quad (0, 5): f' < 0 \\text{ (Dec)}",
+      "explanation": "f rises from (-5, 0) to (0, 5) and falls to (5, 0).",
+      "why": "First Derivative Test."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Evaluate Extrema",
+      "mathExpression": "f(0) = 5 \\text{ (Local & Abs Max)}; \\quad f(\\pm 5) = 0 \\text{ (Local & Abs Min)}",
+      "explanation": "Closed interval [-5, 5] guarantees both absolute max and min.",
+      "why": "Extreme Value Theorem."
+    }
+  ],
+  "sympyVerification": {
+    "operation": "derivative",
+    "type": "derivative",
+    "expression": "sqrt(25 - x**2)",
+    "expected": "-x/sqrt(25 - x**2)",
+    "variable": "x"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "id": "ch04-applications-of-derivatives/4.3-monotonic-functions-and-the-first-derivative-test/solutions/ex-70",
+  "chapter": "ch04",
+  "section": "4.3",
+  "type": "solution",
+  "title": "Monotonicity of General Quadratic f(x) = ax^2 + bx + c",
+  "exerciseReference": "Section 4.3, Exercise 70",
+  "originalTopic": "Parametric Monotonicity Analysis",
+  "difficulty": "tier3",
+  "status": "verified",
+  "tags": [
+    "quadratic",
+    "parametric",
+    "monotonicity",
+    "theory"
+  ],
+  "author": "Muhammad Abdullah Athar",
+  "problemStatement": "Find the open intervals where f(x) = ax^2 + bx + c (a != 0) is increasing and decreasing, explaining the reasoning based on the sign of a.",
+  "finalAnswer": "\\text{If } a > 0: \\text{ Dec } (-\\infty, -b/(2a)), \\; \\text{Inc } (-b/(2a), \\infty); \\; \\text{If } a < 0: \\text{ Inc } (-\\infty, -b/(2a)), \\; \\text{Dec } (-b/(2a), \\infty)",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "title": "Differentiate and Find Vertex",
+      "mathExpression": "f'(x) = 2ax + b = 0 \\implies x = -\\frac{b}{2a}",
+      "explanation": "Differentiate f(x) and solve for the unique critical point.",
+      "why": "The sign of f'(x) = 2a(x + b/(2a)) depends on both a and x + b/(2a)."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Case 1: a > 0",
+      "mathExpression": "x < -\\frac{b}{2a} \\implies f'(x) < 0; \\quad x > -\\frac{b}{2a} \\implies f'(x) > 0",
+      "explanation": "When a > 0, the parabola opens upward: decreasing on (-inf, -b/(2a)) and increasing on (-b/(2a), inf).",
+      "why": "Positive leading coefficient."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Case 2: a < 0",
+      "mathExpression": "x < -\\frac{b}{2a} \\implies f'(x) > 0; \\quad x > -\\frac{b}{2a} \\implies f'(x) < 0",
+      "explanation": "When a < 0, the parabola opens downward: increasing on (-inf, -b/(2a)) and decreasing on (-b/(2a), inf).",
+      "why": "Negative leading coefficient."
+    }
+  ],
+  "sympyVerification": {
+    "operation": "derivative",
+    "type": "derivative",
+    "expression": "a*x**2 + b*x + c",
+    "expected": "2*a*x + b",
+    "variable": "x"
+  }
+}

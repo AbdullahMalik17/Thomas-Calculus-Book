@@ -1,0 +1,49 @@
+{
+  "id": "ch04-applications-of-derivatives/4.3-monotonic-functions-and-the-first-derivative-test/solutions/ex-19",
+  "chapter": "ch04",
+  "section": "4.3",
+  "type": "solution",
+  "title": "Monotonicity and Extrema of a Downward Quadratic",
+  "exerciseReference": "Section 4.3, Exercise 19",
+  "originalTopic": "First Derivative Test on Quadratic Functions",
+  "difficulty": "tier1",
+  "status": "verified",
+  "tags": [
+    "quadratic",
+    "monotonicity",
+    "first-derivative-test"
+  ],
+  "author": "Muhammad Abdullah Athar",
+  "problemStatement": "Find the open intervals of increase and decrease, and all local and absolute extrema, for g(t) = -t^2 - 3t + 3.",
+  "finalAnswer": "\\text{Inc: } (-\\infty, -3/2), \\; \\text{Dec: } (-3/2, \\infty); \\; \\text{Local & Abs Max: } 21/4 \\text{ at } t = -3/2; \\; \\text{No Min}",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "title": "Differentiate and Find Critical Point",
+      "mathExpression": "g'(t) = -2t - 3 = 0 \\implies t = -\\frac{3}{2}",
+      "explanation": "Compute g'(t) and set it to zero.",
+      "why": "Critical points of a polynomial occur where g'(t) = 0."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Sign Chart",
+      "mathExpression": "t < -\\frac{3}{2} \\implies g'(t) > 0; \\quad t > -\\frac{3}{2} \\implies g'(t) < 0",
+      "explanation": "g increases on (-inf, -3/2) and decreases on (-3/2, inf).",
+      "why": "Sign of g'(t) determines monotonicity."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Evaluate Extremum",
+      "mathExpression": "g\\left(-\\frac{3}{2}\\right) = -\\frac{9}{4} + \\frac{9}{2} + 3 = \\frac{21}{4}",
+      "explanation": "Since g increases before -3/2 and decreases after, 21/4 is both a local and absolute maximum.",
+      "why": "Downward-opening parabola attains its global maximum at its vertex."
+    }
+  ],
+  "sympyVerification": {
+    "operation": "derivative",
+    "type": "derivative",
+    "expression": "-t**2 - 3*t + 3",
+    "expected": "-2*t - 3",
+    "variable": "t"
+  }
+}

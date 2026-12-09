@@ -1,0 +1,50 @@
+{
+  "id": "ch04-applications-of-derivatives/4.3-monotonic-functions-and-the-first-derivative-test/solutions/ex-43",
+  "chapter": "ch04",
+  "section": "4.3",
+  "type": "solution",
+  "title": "Extrema of g(x) = x^2 - 4x + 4 on [1, inf)",
+  "exerciseReference": "Section 4.3, Exercise 43",
+  "originalTopic": "Extrema on Half-Open Intervals",
+  "difficulty": "tier1",
+  "status": "verified",
+  "tags": [
+    "quadratic",
+    "restricted-domain",
+    "local-extrema",
+    "absolute-extrema"
+  ],
+  "author": "Muhammad Abdullah Athar",
+  "problemStatement": "For g(x) = x^2 - 4x + 4 on [1, inf), find (a) all local extreme values and (b) any absolute extreme values.",
+  "finalAnswer": "\\text{(a) Local Max: } 1 \\text{ at } x = 1; \\; \\text{Local Min: } 0 \\text{ at } x = 2; \\; \\text{(b) Abs Min: } 0 \\text{ at } x = 2; \\; \\text{No Abs Max}",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "title": "Differentiate",
+      "mathExpression": "g'(x) = 2x - 4 = 0 \\implies x = 2 \\in (1, \\infty)",
+      "explanation": "Compute g'(x) and solve for x.",
+      "why": "Interior critical point at x = 2."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Sign Analysis on [1, inf)",
+      "mathExpression": "(1, 2): g' < 0; \\quad (2, \\infty): g' > 0",
+      "explanation": "Local max at left endpoint x = 1 (g(1) = 1); local min at x = 2 (g(2) = 0).",
+      "why": "First Derivative Test plus endpoint."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Absolute Extrema",
+      "mathExpression": "\\text{Abs Min} = 0 \\text{ at } x = 2; \\quad \\text{No Abs Max (} g(x) \\to \\infty \\text{ as } x \\to \\infty\\text{)}",
+      "explanation": "g(x) = (x - 2)^2 >= 0 and grows without bound.",
+      "why": "Global minimum is 0."
+    }
+  ],
+  "sympyVerification": {
+    "operation": "derivative",
+    "type": "derivative",
+    "expression": "x**2 - 4*x + 4",
+    "expected": "2*x - 4",
+    "variable": "x"
+  }
+}

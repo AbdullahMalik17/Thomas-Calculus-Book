@@ -1,0 +1,49 @@
+{
+  "id": "ch04-applications-of-derivatives/4.3-monotonic-functions-and-the-first-derivative-test/solutions/ex-25",
+  "chapter": "ch04",
+  "section": "4.3",
+  "type": "solution",
+  "title": "Strictly Increasing Cubic f(r) = 3r^3 + 16r",
+  "exerciseReference": "Section 4.3, Exercise 25",
+  "originalTopic": "Monotonicity of Polynomials with No Extrema",
+  "difficulty": "tier1",
+  "status": "verified",
+  "tags": [
+    "cubic",
+    "strictly-increasing",
+    "no-extrema"
+  ],
+  "author": "Muhammad Abdullah Athar",
+  "problemStatement": "Find the open intervals of increase and decrease and all local and absolute extrema of f(r) = 3r^3 + 16r.",
+  "finalAnswer": "\\text{Inc: } (-\\infty, \\infty); \\; \\text{No Local or Absolute Extrema}",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "title": "Compute Derivative",
+      "mathExpression": "f'(r) = 9r^2 + 16",
+      "explanation": "Differentiate f(r) with respect to r.",
+      "why": "Check for critical points."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Analyze Sign",
+      "mathExpression": "9r^2 + 16 \\ge 16 > 0 \\text{ for all } r \\in \\mathbb{R}",
+      "explanation": "Since r^2 >= 0, f'(r) is strictly positive everywhere and has no real roots.",
+      "why": "A positive derivative everywhere implies f is strictly increasing on (-inf, inf)."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Conclude Extrema",
+      "mathExpression": "\\text{No critical points } \\implies \\text{no local or absolute extrema}",
+      "explanation": "Because f has no critical points and no endpoints, it has no extrema.",
+      "why": "Fermat's theorem rules out local extrema."
+    }
+  ],
+  "sympyVerification": {
+    "operation": "derivative",
+    "type": "derivative",
+    "expression": "3*r**3 + 16*r",
+    "expected": "9*r**2 + 16",
+    "variable": "r"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "id": "ch04-applications-of-derivatives/4.3-monotonic-functions-and-the-first-derivative-test/solutions/ex-62",
+  "chapter": "ch04",
+  "section": "4.3",
+  "type": "solution",
+  "title": "Local Extrema from Piecewise Constant Derivative Graph f'",
+  "exerciseReference": "Section 4.3, Exercise 62",
+  "originalTopic": "Interpreting Discontinuous f' Graphs for Extrema",
+  "difficulty": "tier2",
+  "status": "verified",
+  "tags": [
+    "derivative-graph",
+    "first-derivative-test",
+    "local-extrema"
+  ],
+  "author": "Muhammad Abdullah Athar",
+  "problemStatement": "Assume f is continuous and f' is piecewise constant: f'(x) = 2 for x < -2, f'(x) = 1 for -2 < x < 0, f'(x) = -2 for 0 < x < 2, and f'(x) = 2 for x > 2. Determine the x-values of all local minima and local maxima of f.",
+  "finalAnswer": "\\text{Local Max at } x = 0; \\; \\text{Local Min at } x = 2",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "title": "Identify Points Where f' Changes Value or Is Undefined",
+      "mathExpression": "x = -2, \\; 0, \\; 2",
+      "explanation": "f' has jump discontinuities (undefined values) at x = -2, 0, and 2.",
+      "why": "Since f is continuous, all three are critical points of f."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Check Sign Changes Across Each Critical Point",
+      "mathExpression": "x = -2: (+2 \\to +1); \\quad x = 0: (+1 \\to -2); \\quad x = 2: (-2 \\to +2)",
+      "explanation": "No sign change at x = -2; + to - at x = 0; - to + at x = 2.",
+      "why": "Only sign changes produce local extrema."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Classify Extrema",
+      "mathExpression": "\\text{Local Max at } x = 0; \\; \\text{Local Min at } x = 2",
+      "explanation": "f has sharp corners at x = 0 (local max) and x = 2 (local min).",
+      "why": "First Derivative Test for continuous functions."
+    }
+  ]
+}

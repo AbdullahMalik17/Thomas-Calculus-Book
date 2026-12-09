@@ -1,0 +1,43 @@
+{
+  "id": "ch04-applications-of-derivatives/4.3-monotonic-functions-and-the-first-derivative-test/solutions/ex-15",
+  "chapter": "ch04",
+  "section": "4.3",
+  "type": "solution",
+  "title": "Monotonicity and Extrema from a Smooth Graph on [-4, 4]",
+  "exerciseReference": "Section 4.3, Exercise 15",
+  "originalTopic": "Graphical Analysis of Monotonicity and Extrema",
+  "difficulty": "tier1",
+  "status": "verified",
+  "tags": [
+    "graph-analysis",
+    "monotonicity",
+    "local-extrema",
+    "absolute-extrema"
+  ],
+  "author": "Muhammad Abdullah Athar",
+  "problemStatement": "For the smooth curve y = f(x) on [-4, 4] passing through (-4, 2), (-2, 0), (0, 1), (2, -3), and (4, -1) with horizontal tangents at x = -2, 0, and 2, determine (a) intervals of increase and decrease, and (b) all local and absolute extreme values.",
+  "finalAnswer": "\\text{(a) Inc: } (-2, 0) \\cup (2, 4), \\; \\text{Dec: } (-4, -2) \\cup (0, 2); \\; \\text{(b) Abs/Local Max: } 2 \\text{ at } x = -4; \\; \\text{Local Max: } 1 \\text{ at } x = 0, \\; -1 \\text{ at } x = 4; \\; \\text{Local Min: } 0 \\text{ at } x = -2; \\; \\text{Abs/Local Min: } -3 \\text{ at } x = 2",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "title": "Read Intervals of Increase and Decrease",
+      "mathExpression": "\\text{Decreasing: } (-4, -2) \\text{ and } (0, 2); \\quad \\text{Increasing: } (-2, 0) \\text{ and } (2, 4)",
+      "explanation": "Trace the curve from left to right on [-4, 4] to see where y rises or falls.",
+      "why": "A function increases where its graph rises to the right and decreases where it falls."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Identify Local Extrema",
+      "mathExpression": "\\text{Local Max: } f(-4)=2, \\; f(0)=1, \\; f(4)=-1; \\quad \\text{Local Min: } f(-2)=0, \\; f(2)=-3",
+      "explanation": "Include both interior turning points and closed domain endpoints.",
+      "why": "Closed endpoints where the curve starts falling or stops rising are also local extrema."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Determine Absolute Extrema",
+      "mathExpression": "\\text{Abs Max} = 2 \\text{ at } x = -4; \\quad \\text{Abs Min} = -3 \\text{ at } x = 2",
+      "explanation": "Compare all local maximum and minimum values across [-4, 4].",
+      "why": "The largest local max is the absolute max; the smallest local min is the absolute min."
+    }
+  ]
+}

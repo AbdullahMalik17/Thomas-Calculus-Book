@@ -1,0 +1,49 @@
+{
+  "id": "ch04-applications-of-derivatives/4.3-monotonic-functions-and-the-first-derivative-test/solutions/ex-53",
+  "chapter": "ch04",
+  "section": "4.3",
+  "type": "solution",
+  "title": "Local Extrema of f(x) = sin(2x) on [0, pi]",
+  "exerciseReference": "Section 4.3, Exercise 53",
+  "originalTopic": "First Derivative Test on Trigonometric Functions",
+  "difficulty": "tier2",
+  "status": "verified",
+  "tags": [
+    "trigonometric",
+    "closed-interval",
+    "local-extrema"
+  ],
+  "author": "Muhammad Abdullah Athar",
+  "problemStatement": "Find the local extreme values of f(x) = sin(2x) on [0, pi] and state where they occur.",
+  "finalAnswer": "\\text{Local Max: } 1 \\text{ at } x = \\pi/4, \\; 0 \\text{ at } x = \\pi; \\; \\text{Local Min: } 0 \\text{ at } x = 0, \\; -1 \\text{ at } x = 3\\pi/4",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "title": "Differentiate and Find Critical Points",
+      "mathExpression": "f'(x) = 2\\cos(2x) = 0 \\implies 2x = \\frac{\\pi}{2}, \\frac{3\\pi}{2} \\implies x = \\frac{\\pi}{4}, \\frac{3\\pi}{4}",
+      "explanation": "Solve cos(2x) = 0 for 0 < 2x < 2*pi.",
+      "why": "Locate interior critical points."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Sign Analysis",
+      "mathExpression": "(0, \\frac{\\pi}{4}): (+); \\; (\\frac{\\pi}{4}, \\frac{3\\pi}{4}): (-); \\; (\\frac{3\\pi}{4}, \\pi): (+)",
+      "explanation": "f' > 0 on (0, pi/4) and (3pi/4, pi); f' < 0 on (pi/4, 3pi/4).",
+      "why": "Monotonicity from f'."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Evaluate Local Extrema",
+      "mathExpression": "f(0)=0 \\text{ (Min)}, \\; f(\\tfrac{\\pi}{4})=1 \\text{ (Max)}, \\; f(\\tfrac{3\\pi}{4})=-1 \\text{ (Min)}, \\; f(\\pi)=0 \\text{ (Max)}",
+      "explanation": "List both interior and endpoint local extrema on [0, pi].",
+      "why": "Closed-interval First Derivative Test."
+    }
+  ],
+  "sympyVerification": {
+    "operation": "derivative",
+    "type": "derivative",
+    "expression": "sin(2*x)",
+    "expected": "2*cos(2*x)",
+    "variable": "x"
+  }
+}

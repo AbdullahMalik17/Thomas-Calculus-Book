@@ -1,0 +1,49 @@
+{
+  "id": "ch04-applications-of-derivatives/4.3-monotonic-functions-and-the-first-derivative-test/solutions/ex-12",
+  "chapter": "ch04",
+  "section": "4.3",
+  "type": "solution",
+  "title": "Derivative with Negative Fractional Exponent x^(-1/2)",
+  "exerciseReference": "Section 4.3, Exercise 12",
+  "originalTopic": "Monotonicity and First Derivative Test from f'(x)",
+  "difficulty": "tier2",
+  "status": "verified",
+  "tags": [
+    "fractional-exponent",
+    "critical-points",
+    "first-derivative-test"
+  ],
+  "author": "Muhammad Abdullah Athar",
+  "problemStatement": "Given f'(x) = x^(-1/2)(x - 3) for x > 0 (with f defined on [0, inf)), find (a) critical points, (b) open intervals of increase and decrease, and (c) local extrema locations.",
+  "finalAnswer": "\\text{(a) } x = 3 \\text{ (and endpoint } x = 0\\text{)}; \\; \\text{(b) Dec: } (0, 3), \\; \\text{Inc: } (3, \\infty); \\; \\text{(c) Local Min at } x = 3 \\text{ (and Local Max at } x = 0\\text{)}",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "title": "Find Critical Points",
+      "mathExpression": "f'(x) = \\frac{x - 3}{\\sqrt{x}}, \\quad x > 0 \\implies f'(x) = 0 \\text{ at } x = 3",
+      "explanation": "Domain of f' is x > 0, so the interior critical point is x = 3 (while x = 0 is the domain endpoint).",
+      "why": "Square root restricts the real domain to x >= 0."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Sign Analysis on (0, inf)",
+      "mathExpression": "(0, 3): (-); \\quad (3, \\infty): (+)",
+      "explanation": "Since sqrt(x) > 0 for x > 0, f'(x) has the same sign as x - 3.",
+      "why": "Test x = 1 and x = 4."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Classify Extrema",
+      "mathExpression": "x = 3: (- \\to +) \\text{ Local Min}; \\quad x = 0: \\text{Endpoint Local Max}",
+      "explanation": "f decreases on (0, 3) and increases on (3, inf), giving a local minimum at x = 3 and a local maximum at the left endpoint x = 0.",
+      "why": "Combine First Derivative Test with endpoint behavior."
+    }
+  ],
+  "sympyVerification": {
+    "operation": "algebraic_equivalence",
+    "type": "algebraic_equivalence",
+    "expression": "x**(-1/2)*(x - 3)",
+    "expected": "(x - 3)/sqrt(x)",
+    "variable": "x"
+  }
+}

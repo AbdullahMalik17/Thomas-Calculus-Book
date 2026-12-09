@@ -1,0 +1,49 @@
+{
+  "id": "ch04-applications-of-derivatives/4.3-monotonic-functions-and-the-first-derivative-test/solutions/ex-11",
+  "chapter": "ch04",
+  "section": "4.3",
+  "type": "solution",
+  "title": "Derivative with Negative Fractional Exponent x^(-1/3)",
+  "exerciseReference": "Section 4.3, Exercise 11",
+  "originalTopic": "Monotonicity and First Derivative Test from f'(x)",
+  "difficulty": "tier2",
+  "status": "verified",
+  "tags": [
+    "fractional-exponent",
+    "critical-points",
+    "first-derivative-test"
+  ],
+  "author": "Muhammad Abdullah Athar",
+  "problemStatement": "Given f'(x) = x^(-1/3)(x + 2) for a continuous function f defined on R, find (a) all critical points, (b) open intervals of increase and decrease, and (c) local extrema locations.",
+  "finalAnswer": "\\text{(a) } x = -2, 0; \\; \\text{(b) Inc: } (-\\infty, -2) \\cup (0, \\infty), \\; \\text{Dec: } (-2, 0); \\; \\text{(c) Local Max at } x = -2, \\; \\text{Local Min at } x = 0",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "title": "Find Zeros and Undefined Points of f'",
+      "mathExpression": "f'(x) = \\frac{x + 2}{x^{1/3}} \\implies f'(x) = 0 \\text{ at } x = -2, \\; f'(0) \\text{ undefined}",
+      "explanation": "Both x = -2 (where f' = 0) and x = 0 (where f' DNE while f is defined) are critical points.",
+      "why": "Critical points include points where f' is undefined."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Sign Analysis",
+      "mathExpression": "(-\\infty, -2): (+); \\quad (-2, 0): (-); \\quad (0, \\infty): (+)",
+      "explanation": "Test x = -8: (-6)/(-2) = 3 > 0; x = -1: 1/(-1) = -1 < 0; x = 1: 3/1 = 3 > 0.",
+      "why": "Cube root preserves the sign of x."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Apply First Derivative Test",
+      "mathExpression": "x = -2: (+ \\to -) \\text{ Local Max}; \\quad x = 0: (- \\to +) \\text{ Local Min}",
+      "explanation": "Even though f'(0) DNE, f is continuous at 0 and f' changes sign from - to +.",
+      "why": "First Derivative Test applies at any continuous critical point."
+    }
+  ],
+  "sympyVerification": {
+    "operation": "algebraic_equivalence",
+    "type": "algebraic_equivalence",
+    "expression": "x**(-1/3)*(x + 2)",
+    "expected": "(x + 2)/x**(1/3)",
+    "variable": "x"
+  }
+}

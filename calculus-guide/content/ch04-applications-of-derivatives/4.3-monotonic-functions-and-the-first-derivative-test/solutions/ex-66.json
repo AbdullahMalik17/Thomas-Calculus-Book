@@ -1,0 +1,42 @@
+{
+  "id": "ch04-applications-of-derivatives/4.3-monotonic-functions-and-the-first-derivative-test/solutions/ex-66",
+  "chapter": "ch04",
+  "section": "4.3",
+  "type": "solution",
+  "title": "Differentiable Functions with Prescribed Extrema at (1, 1) and (3, 3)",
+  "exerciseReference": "Section 4.3, Exercise 66",
+  "originalTopic": "Qualitative Curve Sketching with Multiple Extrema",
+  "difficulty": "tier3",
+  "status": "verified",
+  "tags": [
+    "curve-sketching",
+    "local-extrema",
+    "theory"
+  ],
+  "author": "Muhammad Abdullah Athar",
+  "problemStatement": "Describe the shape and give an explicit differentiable model for y = f(x) having: (a) local min at (1, 1) and local max at (3, 3); (b) local max at (1, 1) and local min at (3, 3); (c) local maxima at both (1, 1) and (3, 3); (d) local minima at both (1, 1) and (3, 3).",
+  "finalAnswer": "\\text{(a) Cubic } (-\\to + \\to -); \\; \\text{(b) Cubic } (+\\to - \\to +); \\; \\text{(c) Quartic M-shape}; \\; \\text{(d) Quartic W-shape}",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "title": "Parts (a) and (b): Smooth Curves",
+      "mathExpression": "\\text{(a) } f(x) = -\\frac{1}{2}(x-1)^3 + \\frac{3}{2}(x-1)^2 + 1; \\quad \\text{(b) Degree-5 curve with intermediate local min } < 1 \\text{ and local max } > 3",
+      "explanation": "For (a), f'(x) = -(3/2)(x-1)(x-3) gives a local min at (1, 1) and local max at (3, 3). For (b), because f(1) = 1 < 3 = f(3), a differentiable curve cannot decrease on the entire interval (1, 3); it must turn at least twice between x = 1 and x = 3 (for example, a degree-5 polynomial).",
+      "why": "By the Mean Value Theorem, rising from y = 1 to y = 3 requires positive slope somewhere in (1, 3)."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Part (c): Local Maxima at (1, 1) and (3, 3)",
+      "mathExpression": "\\text{M-shaped quartic/degree-4 curve with a local minimum between } x = 1 \\text{ and } x = 3",
+      "explanation": "By the Intermediate Value / Rolle's logic, between any two smooth local maxima there must be at least one local minimum.",
+      "why": "Two smooth peaks require a valley between them."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Part (d): Local Minima at (1, 1) and (3, 3)",
+      "mathExpression": "\\text{W-shaped quartic/degree-4 curve with a local maximum between } x = 1 \\text{ and } x = 3",
+      "explanation": "Between any two smooth local minima there must be at least one local maximum.",
+      "why": "Two smooth valleys require a peak between them."
+    }
+  ]
+}

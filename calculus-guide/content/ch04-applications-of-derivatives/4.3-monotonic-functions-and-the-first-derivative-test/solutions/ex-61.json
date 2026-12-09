@@ -1,0 +1,42 @@
+{
+  "id": "ch04-applications-of-derivatives/4.3-monotonic-functions-and-the-first-derivative-test/solutions/ex-61",
+  "chapter": "ch04",
+  "section": "4.3",
+  "type": "solution",
+  "title": "Local Extrema from Continuous Derivative Graph f'",
+  "exerciseReference": "Section 4.3, Exercise 61",
+  "originalTopic": "Interpreting f' Graphs for Extrema",
+  "difficulty": "tier2",
+  "status": "verified",
+  "tags": [
+    "derivative-graph",
+    "first-derivative-test",
+    "local-extrema"
+  ],
+  "author": "Muhammad Abdullah Athar",
+  "problemStatement": "Assume f is continuous and its derivative f' has a graph that is negative on (-inf, -2), touches 0 at x = -2, remains negative on (-2, 1), crosses 0 from negative to positive at x = 1, and stays positive on (1, inf). Determine the x-values of all local minima and local maxima of f.",
+  "finalAnswer": "\\text{Local Min at } x = 1; \\; \\text{No Local Max}",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "title": "Locate Zeros of f'(x)",
+      "mathExpression": "f'(x) = 0 \\text{ at } x = -2 \\text{ and } x = 1",
+      "explanation": "Identify x-intercepts of the graph of f'.",
+      "why": "Zeros of f' are the critical points of f."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Determine Sign Changes of f'",
+      "mathExpression": "x = -2: (- \\to -); \\quad x = 1: (- \\to +)",
+      "explanation": "At x = -2, the curve of f' stays below the x-axis on both sides. At x = 1, it crosses from below to above.",
+      "why": "A local extremum requires f' to change sign."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Classify Extrema",
+      "mathExpression": "\\text{Local Min at } x = 1; \\quad \\text{No Local Max}",
+      "explanation": "By the First Derivative Test, f has a local minimum at x = 1 and neither at x = -2.",
+      "why": "First Derivative Test applied to the sign of f'."
+    }
+  ]
+}

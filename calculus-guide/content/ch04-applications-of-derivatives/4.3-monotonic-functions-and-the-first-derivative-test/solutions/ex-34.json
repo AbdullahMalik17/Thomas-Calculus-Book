@@ -1,0 +1,50 @@
+{
+  "id": "ch04-applications-of-derivatives/4.3-monotonic-functions-and-the-first-derivative-test/solutions/ex-34",
+  "chapter": "ch04",
+  "section": "4.3",
+  "type": "solution",
+  "title": "Radical Product g(x) = x^2*sqrt(5 - x)",
+  "exerciseReference": "Section 4.3, Exercise 34",
+  "originalTopic": "First Derivative Test on Radical Products",
+  "difficulty": "tier2",
+  "status": "verified",
+  "tags": [
+    "radical",
+    "product-rule",
+    "domain",
+    "local-extrema"
+  ],
+  "author": "Muhammad Abdullah Athar",
+  "problemStatement": "Find the open intervals of increase and decrease and all local and absolute extrema for g(x) = x^2*sqrt(5 - x).",
+  "finalAnswer": "\\text{Inc: } (0, 4), \\; \\text{Dec: } (-\\infty, 0) \\cup (4, 5); \\; \\text{Abs/Local Min: } 0 \\text{ at } x = 0, 5; \\; \\text{Local Max: } 16 \\text{ at } x = 4; \\; \\text{No Abs Max}",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "title": "Domain and Derivative",
+      "mathExpression": "\\text{Domain: } (-\\infty, 5]; \\quad g'(x) = 2x\\sqrt{5 - x} - \\frac{x^2}{2\\sqrt{5 - x}} = \\frac{x(20 - 5x)}{2\\sqrt{5 - x}}",
+      "explanation": "Require 5 - x >= 0, differentiate, and simplify.",
+      "why": "Factor numerator to locate interior critical points."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Critical Points and Sign Analysis",
+      "mathExpression": "x(20 - 5x) = 0 \\implies x = 0, 4; \\quad (-\\infty, 0): (-), \\; (0, 4): (+), \\; (4, 5): (-)",
+      "explanation": "Test x = -1, 1, 4.5.",
+      "why": "Identify monotonic intervals on (-inf, 5)."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Evaluate Extrema",
+      "mathExpression": "g(0) = 0, \\; g(5) = 0 \\text{ (Local & Abs Min)}; \\quad g(4) = 16 \\text{ (Local Max)}",
+      "explanation": "Since g(x) >= 0 everywhere and g(x) -> inf as x -> -inf, 0 is the absolute minimum and there is no absolute maximum.",
+      "why": "First Derivative Test plus end behavior."
+    }
+  ],
+  "sympyVerification": {
+    "operation": "derivative",
+    "type": "derivative",
+    "expression": "x**2*sqrt(5 - x)",
+    "expected": "x*(20 - 5*x)/(2*sqrt(5 - x))",
+    "variable": "x"
+  }
+}

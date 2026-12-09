@@ -1,0 +1,50 @@
+{
+  "id": "ch04-applications-of-derivatives/4.3-monotonic-functions-and-the-first-derivative-test/solutions/ex-29",
+  "chapter": "ch04",
+  "section": "4.3",
+  "type": "solution",
+  "title": "Degree-6 Polynomial H(t) = (3/2)t^4 - t^6",
+  "exerciseReference": "Section 4.3, Exercise 29",
+  "originalTopic": "First Derivative Test on Higher-Degree Polynomials",
+  "difficulty": "tier2",
+  "status": "verified",
+  "tags": [
+    "polynomial",
+    "monotonicity",
+    "local-extrema",
+    "absolute-extrema"
+  ],
+  "author": "Muhammad Abdullah Athar",
+  "problemStatement": "Find the open intervals of increase and decrease and all local and absolute extrema for H(t) = (3/2)t^4 - t^6.",
+  "finalAnswer": "\\text{Inc: } (-\\infty, -1) \\cup (0, 1), \\; \\text{Dec: } (-1, 0) \\cup (1, \\infty); \\; \\text{Abs/Local Max: } 1/2 \\text{ at } t = \\pm 1; \\; \\text{Local Min: } 0 \\text{ at } t = 0; \\; \\text{No Abs Min}",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "title": "Differentiate and Factor",
+      "mathExpression": "H'(t) = 6t^3 - 6t^5 = 6t^3(1 - t^2) = 6t^3(1 - t)(1 + t) = 0 \\implies t = -1, 0, 1",
+      "explanation": "Factor out 6t^3 and factor 1 - t^2.",
+      "why": "Critical points are -1, 0, 1."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Sign Chart",
+      "mathExpression": "(-\\infty, -1): (+); \\; (-1, 0): (-); \\; (0, 1): (+); \\; (1, \\infty): (-)",
+      "explanation": "Test t = -2, -1/2, 1/2, 2.",
+      "why": "Determine monotonic intervals."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Evaluate Extrema",
+      "mathExpression": "H(\\pm 1) = \\frac{1}{2} \\text{ (Local & Abs Max)}; \\quad H(0) = 0 \\text{ (Local Min)}",
+      "explanation": "Since H(t) -> -inf as |t| -> inf, 1/2 is the absolute maximum and there is no absolute minimum.",
+      "why": "Even-degree polynomial with negative leading coefficient."
+    }
+  ],
+  "sympyVerification": {
+    "operation": "derivative",
+    "type": "derivative",
+    "expression": "Rational(3,2)*t**4 - t**6",
+    "expected": "6*t**3 - 6*t**5",
+    "variable": "t"
+  }
+}

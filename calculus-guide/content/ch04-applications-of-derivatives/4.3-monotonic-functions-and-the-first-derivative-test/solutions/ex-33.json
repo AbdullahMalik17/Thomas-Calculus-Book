@@ -1,0 +1,50 @@
+{
+  "id": "ch04-applications-of-derivatives/4.3-monotonic-functions-and-the-first-derivative-test/solutions/ex-33",
+  "chapter": "ch04",
+  "section": "4.3",
+  "type": "solution",
+  "title": "Radical Product g(x) = x*sqrt(8 - x^2)",
+  "exerciseReference": "Section 4.3, Exercise 33",
+  "originalTopic": "First Derivative Test on Radical Products",
+  "difficulty": "tier2",
+  "status": "verified",
+  "tags": [
+    "radical",
+    "product-rule",
+    "domain",
+    "absolute-extrema"
+  ],
+  "author": "Muhammad Abdullah Athar",
+  "problemStatement": "Find the open intervals of increase and decrease and all local and absolute extrema for g(x) = x*sqrt(8 - x^2).",
+  "finalAnswer": "\\text{Inc: } (-2, 2), \\; \\text{Dec: } (-2\\sqrt{2}, -2) \\cup (2, 2\\sqrt{2}); \\; \\text{Local Max: } 0 \\text{ at } -2\\sqrt{2}, \\; \\text{Abs/Local Max: } 4 \\text{ at } x = 2; \\; \\text{Abs/Local Min: } -4 \\text{ at } x = -2; \\; \\text{Local Min: } 0 \\text{ at } 2\\sqrt{2}",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "title": "Domain and Derivative",
+      "mathExpression": "\\text{Domain: } [-2\\sqrt{2}, 2\\sqrt{2}]; \\quad g'(x) = \\sqrt{8 - x^2} - \\frac{x^2}{\\sqrt{8 - x^2}} = \\frac{8 - 2x^2}{\\sqrt{8 - x^2}}",
+      "explanation": "Require 8 - x^2 >= 0, then differentiate via the product and chain rules.",
+      "why": "Combine into a single fraction to find critical points."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Critical Points and Sign Chart",
+      "mathExpression": "8 - 2x^2 = 0 \\implies x = \\pm 2; \\quad (-2\\sqrt{2}, -2): (-), \\; (-2, 2): (+), \\; (2, 2\\sqrt{2}): (-)",
+      "explanation": "The denominator sqrt(8 - x^2) is positive on (-2*sqrt(2), 2*sqrt(2)).",
+      "why": "Sign of g'(x) matches 8 - 2x^2."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Evaluate Extrema",
+      "mathExpression": "g(-2) = -4 \\text{ (Abs/Local Min)}; \\; g(2) = 4 \\text{ (Abs/Local Max)}; \\; g(-2\\sqrt{2}) = 0 \\text{ (Local Max)}; \\; g(2\\sqrt{2}) = 0 \\text{ (Local Min)}",
+      "explanation": "Compare all critical and endpoint values.",
+      "why": "Closed-interval extrema analysis."
+    }
+  ],
+  "sympyVerification": {
+    "operation": "derivative",
+    "type": "derivative",
+    "expression": "x*sqrt(8 - x**2)",
+    "expected": "(8 - 2*x**2)/sqrt(8 - x**2)",
+    "variable": "x"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "ch04-applications-of-derivatives/4.3-monotonic-functions-and-the-first-derivative-test/solutions/ex-68",
+  "chapter": "ch04",
+  "section": "4.3",
+  "type": "solution",
+  "title": "Sketching Bounded Continuous h(x) with Vertical Tangent or Cusp at x = 0",
+  "exerciseReference": "Section 4.3, Exercise 68",
+  "originalTopic": "Vertical Tangents and Cusps",
+  "difficulty": "tier3",
+  "status": "verified",
+  "tags": [
+    "curve-sketching",
+    "vertical-tangent",
+    "cusp"
+  ],
+  "author": "Muhammad Abdullah Athar",
+  "problemStatement": "Describe the graph of a continuous function y = h(x) with h(0) = 0 satisfying: (a) -2 <= h(x) <= 2 for all x, h'(x) -> +inf as x -> 0^-, and h'(x) -> +inf as x -> 0^+; (b) -2 <= h(x) <= 0 for all x, h'(x) -> +inf as x -> 0^-, and h'(x) -> -inf as x -> 0^+.",
+  "finalAnswer": "\\text{(a) Bounded S-curve with vertical tangent at } (0, 0); \\; \\text{(b) Bounded upward cusp (local/abs max) at } (0, 0)",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "title": "Part (a): Vertical Tangent at (0, 0)",
+      "mathExpression": "h(x) = \\frac{4}{\\pi}\\arctan\\left(x^{1/3}\\right)",
+      "explanation": "This function is continuous, satisfies -2 < h(x) < 2, h(0) = 0, and h'(x) -> +inf from both sides of 0.",
+      "why": "Same-sign infinite one-sided derivatives give a vertical tangent (no extremum)."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Part (b): Upward Cusp at (0, 0)",
+      "mathExpression": "h(x) = -\\frac{4}{\\pi}\\arctan\\left(x^{2/3}\\right)",
+      "explanation": "Here -2 < h(x) <= 0, h(0) = 0, h'(x) -> +inf as x -> 0^-, and h'(x) -> -inf as x -> 0^+.",
+      "why": "Opposite-sign infinite derivatives with h <= 0 form a cusp local/absolute maximum at (0, 0)."
+    }
+  ]
+}

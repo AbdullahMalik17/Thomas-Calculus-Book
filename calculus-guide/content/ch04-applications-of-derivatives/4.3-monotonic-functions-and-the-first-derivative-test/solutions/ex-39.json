@@ -1,0 +1,49 @@
+{
+  "id": "ch04-applications-of-derivatives/4.3-monotonic-functions-and-the-first-derivative-test/solutions/ex-39",
+  "chapter": "ch04",
+  "section": "4.3",
+  "type": "solution",
+  "title": "Fractional Power Function h(x) = x^(1/3)(x^2 - 4)",
+  "exerciseReference": "Section 4.3, Exercise 39",
+  "originalTopic": "First Derivative Test with Fractional Exponents",
+  "difficulty": "tier2",
+  "status": "verified",
+  "tags": [
+    "fractional-exponent",
+    "local-extrema",
+    "monotonicity"
+  ],
+  "author": "Muhammad Abdullah Athar",
+  "problemStatement": "Find the open intervals of increase and decrease and all local and absolute extrema for h(x) = x^(1/3)(x^2 - 4).",
+  "finalAnswer": "\\text{Inc: } (-\\infty, -\\sqrt{4/7}) \\cup (\\sqrt{4/7}, \\infty), \\; \\text{Dec: } (-\\sqrt{4/7}, 0) \\cup (0, \\sqrt{4/7}); \\; \\text{Local Max at } -\\sqrt{4/7}; \\; \\text{Local Min at } \\sqrt{4/7}; \\; \\text{No Abs Extrema}",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "title": "Expand and Differentiate",
+      "mathExpression": "h(x) = x^{7/3} - 4x^{1/3} \\implies h'(x) = \\frac{7}{3}x^{4/3} - \\frac{4}{3}x^{-2/3} = \\frac{7x^2 - 4}{3x^{2/3}}",
+      "explanation": "Multiply out and differentiate.",
+      "why": "Critical points: x = +-2/sqrt(7) and x = 0."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Sign Chart",
+      "mathExpression": "(-\\infty, -\\frac{2}{\\sqrt{7}}): (+); \\; (-\\frac{2}{\\sqrt{7}}, 0): (-); \\; (0, \\frac{2}{\\sqrt{7}}): (-); \\; (\\frac{2}{\\sqrt{7}}, \\infty): (+)",
+      "explanation": "Since 3x^(2/3) > 0 for x != 0, sign(h') = sign(7x^2 - 4).",
+      "why": "No sign change at x = 0."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Evaluate Extrema",
+      "mathExpression": "h(-\\tfrac{2}{\\sqrt{7}}) = \\left(\\tfrac{2}{\\sqrt{7}}\\right)^{1/3}\\frac{24}{7} \\text{ (Local Max)}; \\; h(\\tfrac{2}{\\sqrt{7}}) = -\\left(\\tfrac{2}{\\sqrt{7}}\\right)^{1/3}\\frac{24}{7} \\text{ (Local Min)}",
+      "explanation": "No absolute extrema since h(x) -> +-inf as x -> +-inf.",
+      "why": "First Derivative Test."
+    }
+  ],
+  "sympyVerification": {
+    "operation": "derivative",
+    "type": "derivative",
+    "expression": "x**(7/3) - 4*x**(1/3)",
+    "expected": "(7*x**2 - 4)/(3*x**(2/3))",
+    "variable": "x"
+  }
+}

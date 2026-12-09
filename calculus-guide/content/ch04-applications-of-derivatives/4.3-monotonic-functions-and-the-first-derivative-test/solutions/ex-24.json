@@ -1,0 +1,49 @@
+{
+  "id": "ch04-applications-of-derivatives/4.3-monotonic-functions-and-the-first-derivative-test/solutions/ex-24",
+  "chapter": "ch04",
+  "section": "4.3",
+  "type": "solution",
+  "title": "Monotonicity and Extrema of f(u) = 6u - u^3",
+  "exerciseReference": "Section 4.3, Exercise 24",
+  "originalTopic": "First Derivative Test on Cubic Polynomials",
+  "difficulty": "tier1",
+  "status": "verified",
+  "tags": [
+    "cubic",
+    "monotonicity",
+    "first-derivative-test"
+  ],
+  "author": "Muhammad Abdullah Athar",
+  "problemStatement": "Find the open intervals of increase and decrease and all local and absolute extrema for f(u) = 6u - u^3.",
+  "finalAnswer": "\\text{Inc: } (-\\sqrt{2}, \\sqrt{2}), \\; \\text{Dec: } (-\\infty, -\\sqrt{2}) \\cup (\\sqrt{2}, \\infty); \\; \\text{Local Min: } -4\\sqrt{2} \\text{ at } -\\sqrt{2}; \\; \\text{Local Max: } 4\\sqrt{2} \\text{ at } \\sqrt{2}; \\; \\text{No Abs Extrema}",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "title": "Find Critical Points",
+      "mathExpression": "f'(u) = 6 - 3u^2 = 3(2 - u^2) = 0 \\implies u = \\pm\\sqrt{2}",
+      "explanation": "Differentiate and solve for u.",
+      "why": "Critical points at +-sqrt(2)."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Sign Chart",
+      "mathExpression": "(-\\infty, -\\sqrt{2}): (-); \\quad (-\\sqrt{2}, \\sqrt{2}): (+); \\quad (\\sqrt{2}, \\infty): (-)",
+      "explanation": "Test u = -2, 0, 2.",
+      "why": "f' > 0 between -sqrt(2) and sqrt(2)."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Evaluate Extrema",
+      "mathExpression": "f(-\\sqrt{2}) = -4\\sqrt{2} \\text{ (Local Min)}; \\quad f(\\sqrt{2}) = 4\\sqrt{2} \\text{ (Local Max)}",
+      "explanation": "Unbounded above and below, so no absolute extrema exist.",
+      "why": "First Derivative Test."
+    }
+  ],
+  "sympyVerification": {
+    "operation": "derivative",
+    "type": "derivative",
+    "expression": "6*u - u**3",
+    "expected": "6 - 3*u**2",
+    "variable": "u"
+  }
+}

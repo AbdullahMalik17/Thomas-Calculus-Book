@@ -1,0 +1,49 @@
+{
+  "id": "ch04-applications-of-derivatives/4.3-monotonic-functions-and-the-first-derivative-test/solutions/ex-60",
+  "chapter": "ch04",
+  "section": "4.3",
+  "type": "solution",
+  "title": "Local Extrema of f(x) = sec^2(x) - 2*tan(x) on (-pi/2, pi/2)",
+  "exerciseReference": "Section 4.3, Exercise 60",
+  "originalTopic": "First Derivative Test on Trigonometric Functions",
+  "difficulty": "tier2",
+  "status": "verified",
+  "tags": [
+    "trigonometric",
+    "open-interval",
+    "local-extrema"
+  ],
+  "author": "Muhammad Abdullah Athar",
+  "problemStatement": "Find the local extreme values of f(x) = sec^2 x - 2*tan x on (-pi/2, pi/2) and where they occur.",
+  "finalAnswer": "\\text{Local Min: } 0 \\text{ at } x = \\pi/4; \\; \\text{No Local Max}",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "title": "Differentiate and Factor",
+      "mathExpression": "f'(x) = 2\\sec^2 x \\tan x - 2\\sec^2 x = 2\\sec^2 x(\\tan x - 1)",
+      "explanation": "Differentiate sec^2 x - 2*tan x and factor 2*sec^2 x.",
+      "why": "Equivalently f(x) = (tan x - 1)^2."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Find Critical Point and Sign",
+      "mathExpression": "\\tan x = 1 \\implies x = \\frac{\\pi}{4}; \\quad (-\\frac{\\pi}{2}, \\frac{\\pi}{4}): (-), \\; (\\frac{\\pi}{4}, \\frac{\\pi}{2}): (+)",
+      "explanation": "Since sec^2 x > 0, sign(f') = sign(tan x - 1).",
+      "why": "Decreasing before pi/4, increasing after."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Evaluate Local Extremum",
+      "mathExpression": "f\\left(\\frac{\\pi}{4}\\right) = 2 - 2 = 0 \\text{ (Local Min)}",
+      "explanation": "No endpoints on (-pi/2, pi/2).",
+      "why": "First Derivative Test."
+    }
+  ],
+  "sympyVerification": {
+    "operation": "derivative",
+    "type": "derivative",
+    "expression": "sec(x)**2 - 2*tan(x)",
+    "expected": "2*sec(x)**2*(tan(x) - 1)",
+    "variable": "x"
+  }
+}

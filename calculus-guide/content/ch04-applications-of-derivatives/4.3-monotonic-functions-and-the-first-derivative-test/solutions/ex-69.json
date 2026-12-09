@@ -1,0 +1,50 @@
+{
+  "id": "ch04-applications-of-derivatives/4.3-monotonic-functions-and-the-first-derivative-test/solutions/ex-69",
+  "chapter": "ch04",
+  "section": "4.3",
+  "type": "solution",
+  "title": "Oscillatory Critical Points of f(x) = x*sin(1/x)",
+  "exerciseReference": "Section 4.3, Exercise 69",
+  "originalTopic": "Infinitely Many Critical Points Near Zero",
+  "difficulty": "tier3",
+  "status": "verified",
+  "tags": [
+    "oscillatory",
+    "critical-points",
+    "theory",
+    "absolute-extrema"
+  ],
+  "author": "Muhammad Abdullah Athar",
+  "problemStatement": "Analyze the extreme-value behavior of f(x) = x*sin(1/x) for x != 0: how many critical points exist, where are they located, and does f have an absolute minimum or absolute maximum?",
+  "finalAnswer": "\\text{Infinitely many critical points } (\\tan(1/x) = 1/x \\text{ near } x = \\pm \\frac{2}{(2n+1)\\pi}); \\; \\text{Abs Min exists (near } x \\approx \\pm 0.22\\text{)}; \\; \\text{No Abs Max (supremum } 1 \\text{ unattained)}",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "title": "Differentiate f(x)",
+      "mathExpression": "f'(x) = \\sin\\left(\\frac{1}{x}\\right) - \\frac{1}{x}\\cos\\left(\\frac{1}{x}\\right) = 0 \\implies \\tan\\left(\\frac{1}{x}\\right) = \\frac{1}{x}",
+      "explanation": "Apply the product and chain rules for x != 0.",
+      "why": "Solutions u = 1/x to tan u = u occur infinitely often (one in each interval (n*pi, n*pi + pi/2) for n >= 1, and symmetrically for n <= -1)."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Count and Locate Critical Points",
+      "mathExpression": "\\text{Infinitely many critical points accumulating at } x = 0",
+      "explanation": "As |u| -> inf, solutions approach +- (2n + 1)*pi/2, so x = 1/u -> 0.",
+      "why": "Oscillating behavior creates infinitely many local maxima and minima."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Analyze Absolute Extrema",
+      "mathExpression": "\\lim_{|x|\\to\\infty} x\\sin(1/x) = 1, \\quad f(x) < 1 \\text{ for all } x \\ne 0 \\implies \\text{No Abs Max}; \\; \\text{Abs Min} \\approx -0.217 \\text{ attained}",
+      "explanation": "Since |sin(u)| < |u| for u != 0, f(x) < 1 everywhere while approaching 1 as |x| -> inf, so no absolute max exists. However, f is continuous, approaches 0 as x -> 0 and 1 as |x| -> inf, and takes negative values (min near u approx +-4.4934, f approx -0.217), so an absolute min IS attained.",
+      "why": "Careful comparison of bounds and limits."
+    }
+  ],
+  "sympyVerification": {
+    "operation": "derivative",
+    "type": "derivative",
+    "expression": "x*sin(1/x)",
+    "expected": "sin(1/x) - cos(1/x)/x",
+    "variable": "x"
+  }
+}

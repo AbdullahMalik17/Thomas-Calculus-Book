@@ -1,0 +1,50 @@
+{
+  "id": "ch04-applications-of-derivatives/4.3-monotonic-functions-and-the-first-derivative-test/solutions/ex-45",
+  "chapter": "ch04",
+  "section": "4.3",
+  "type": "solution",
+  "title": "Extrema of f(t) = 12t - t^3 on [-3, inf)",
+  "exerciseReference": "Section 4.3, Exercise 45",
+  "originalTopic": "Extrema of Cubics on Half-Open Intervals",
+  "difficulty": "tier1",
+  "status": "verified",
+  "tags": [
+    "cubic",
+    "restricted-domain",
+    "local-extrema",
+    "absolute-extrema"
+  ],
+  "author": "Muhammad Abdullah Athar",
+  "problemStatement": "For f(t) = 12t - t^3 on [-3, inf), find (a) all local extreme values and (b) any absolute extreme values.",
+  "finalAnswer": "\\text{(a) Local Max: } -9 \\text{ at } t = -3, \\; 16 \\text{ at } t = 2; \\; \\text{Local Min: } -16 \\text{ at } t = -2; \\; \\text{(b) Abs Max: } 16 \\text{ at } t = 2; \\; \\text{No Abs Min}",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "title": "Find Critical Points in Domain",
+      "mathExpression": "f'(t) = 12 - 3t^2 = 3(4 - t^2) = 0 \\implies t = -2, 2 \\in (-3, \\infty)",
+      "explanation": "Both t = -2 and t = 2 lie inside [-3, inf).",
+      "why": "Evaluate derivative zeros."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Sign Chart on [-3, inf)",
+      "mathExpression": "(-3, -2): f' < 0; \\; (-2, 2): f' > 0; \\; (2, \\infty): f' < 0",
+      "explanation": "Local max at t = -3 (f(-3) = -9) and t = 2 (f(2) = 16); local min at t = -2 (f(-2) = -16).",
+      "why": "Left endpoint t = -3 decreases into (-3, -2), making it a local max."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Absolute Extrema",
+      "mathExpression": "\\text{Abs Max} = 16 \\text{ at } t = 2; \\quad \\text{No Abs Min (} f(t) \\to -\\infty \\text{ as } t \\to \\infty\\text{)}",
+      "explanation": "Compare local maxima: 16 > -9, and f is decreasing for t > 2 toward -inf.",
+      "why": "Global maximum is 16."
+    }
+  ],
+  "sympyVerification": {
+    "operation": "derivative",
+    "type": "derivative",
+    "expression": "12*t - t**3",
+    "expected": "12 - 3*t**2",
+    "variable": "t"
+  }
+}

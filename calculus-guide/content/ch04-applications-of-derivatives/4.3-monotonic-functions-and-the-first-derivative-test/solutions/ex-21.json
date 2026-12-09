@@ -1,0 +1,49 @@
+{
+  "id": "ch04-applications-of-derivatives/4.3-monotonic-functions-and-the-first-derivative-test/solutions/ex-21",
+  "chapter": "ch04",
+  "section": "4.3",
+  "type": "solution",
+  "title": "Monotonicity and Extrema of h(x) = -x^3 + 2x^2",
+  "exerciseReference": "Section 4.3, Exercise 21",
+  "originalTopic": "First Derivative Test on Cubic Polynomials",
+  "difficulty": "tier1",
+  "status": "verified",
+  "tags": [
+    "cubic",
+    "monotonicity",
+    "first-derivative-test"
+  ],
+  "author": "Muhammad Abdullah Athar",
+  "problemStatement": "Find the open intervals where h(x) = -x^3 + 2x^2 is increasing or decreasing, and identify all local and absolute extrema.",
+  "finalAnswer": "\\text{Inc: } (0, 4/3), \\; \\text{Dec: } (-\\infty, 0) \\cup (4/3, \\infty); \\; \\text{Local Min: } 0 \\text{ at } x = 0; \\; \\text{Local Max: } 32/27 \\text{ at } x = 4/3; \\; \\text{No Abs Extrema}",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "title": "Differentiate and Factor",
+      "mathExpression": "h'(x) = -3x^2 + 4x = x(-3x + 4) = 0 \\implies x = 0, \\; x = \\frac{4}{3}",
+      "explanation": "Differentiate h(x) and factor out x.",
+      "why": "Critical points are x = 0 and x = 4/3."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Sign Chart",
+      "mathExpression": "(-\\infty, 0): (-); \\quad (0, 4/3): (+); \\quad (4/3, \\infty): (-)",
+      "explanation": "Test x = -1, 1, 2: h'(-1) = -7 < 0, h'(1) = 1 > 0, h'(2) = -4 < 0.",
+      "why": "h decreases on (-inf, 0) and (4/3, inf), and increases on (0, 4/3)."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Evaluate Extrema",
+      "mathExpression": "h(0) = 0 \\text{ (Local Min)}; \\quad h\\left(\\frac{4}{3}\\right) = -\\frac{64}{27} + \\frac{32}{9} = \\frac{32}{27} \\text{ (Local Max)}",
+      "explanation": "Since h(x) -> +-inf as x -> -+inf, there are no absolute extrema.",
+      "why": "Odd-degree polynomials are unbounded above and below on R."
+    }
+  ],
+  "sympyVerification": {
+    "operation": "derivative",
+    "type": "derivative",
+    "expression": "-x**3 + 2*x**2",
+    "expected": "-3*x**2 + 4*x",
+    "variable": "x"
+  }
+}

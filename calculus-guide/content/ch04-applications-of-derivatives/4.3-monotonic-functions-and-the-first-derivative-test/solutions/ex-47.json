@@ -1,0 +1,49 @@
+{
+  "id": "ch04-applications-of-derivatives/4.3-monotonic-functions-and-the-first-derivative-test/solutions/ex-47",
+  "chapter": "ch04",
+  "section": "4.3",
+  "type": "solution",
+  "title": "Monotonic Cubic h(x) = x^3/3 - 2x^2 + 4x on [0, inf)",
+  "exerciseReference": "Section 4.3, Exercise 47",
+  "originalTopic": "Extrema on Half-Open Intervals",
+  "difficulty": "tier1",
+  "status": "verified",
+  "tags": [
+    "cubic",
+    "restricted-domain",
+    "monotonic"
+  ],
+  "author": "Muhammad Abdullah Athar",
+  "problemStatement": "For h(x) = x^3/3 - 2x^2 + 4x on [0, inf), find (a) all local extreme values and (b) any absolute extreme values.",
+  "finalAnswer": "\\text{(a) Local Min: } 0 \\text{ at } x = 0; \\; \\text{(b) Abs Min: } 0 \\text{ at } x = 0; \\; \\text{No Abs Max}",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "title": "Differentiate and Factor",
+      "mathExpression": "h'(x) = x^2 - 4x + 4 = (x - 2)^2 \\ge 0",
+      "explanation": "Compute h'(x) and recognize the perfect square.",
+      "why": "h'(x) = 0 at x = 2, and h'(x) > 0 for all other x."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Monotonicity on [0, inf)",
+      "mathExpression": "h'(x) > 0 \\text{ on } (0, 2) \\text{ and } (2, \\infty)",
+      "explanation": "No sign change at x = 2; h is strictly increasing on [0, inf).",
+      "why": "No interior extremum at x = 2."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Endpoint Extremum",
+      "mathExpression": "h(0) = 0 \\text{ (Local & Abs Min)}; \\quad \\text{No Abs Max (} h(x) \\to \\infty\\text{)}",
+      "explanation": "The left endpoint x = 0 gives the sole local and absolute minimum.",
+      "why": "Strictly increasing function on [0, inf)."
+    }
+  ],
+  "sympyVerification": {
+    "operation": "derivative",
+    "type": "derivative",
+    "expression": "x**3/3 - 2*x**2 + 4*x",
+    "expected": "x**2 - 4*x + 4",
+    "variable": "x"
+  }
+}

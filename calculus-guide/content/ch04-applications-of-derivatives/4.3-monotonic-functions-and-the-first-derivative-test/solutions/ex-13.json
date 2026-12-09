@@ -1,0 +1,49 @@
+{
+  "id": "ch04-applications-of-derivatives/4.3-monotonic-functions-and-the-first-derivative-test/solutions/ex-13",
+  "chapter": "ch04",
+  "section": "4.3",
+  "type": "solution",
+  "title": "Trigonometric Derivative on [0, 2pi]",
+  "exerciseReference": "Section 4.3, Exercise 13",
+  "originalTopic": "Monotonicity and First Derivative Test from f'(x)",
+  "difficulty": "tier2",
+  "status": "verified",
+  "tags": [
+    "trigonometric",
+    "critical-points",
+    "first-derivative-test"
+  ],
+  "author": "Muhammad Abdullah Athar",
+  "problemStatement": "Given f'(x) = (sin x - 1)(2 cos x + 1) on [0, 2*pi], find (a) critical points in (0, 2*pi) (and endpoints), (b) open intervals where f is increasing or decreasing, and (c) x-values of local extrema.",
+  "finalAnswer": "\\text{(a) } x = \\frac{\\pi}{2}, \\frac{2\\pi}{3}, \\frac{4\\pi}{3}; \\; \\text{(b) Inc: } \\left(\\frac{2\\pi}{3}, \\frac{4\\pi}{3}\\right), \\; \\text{Dec: } \\left(0, \\frac{\\pi}{2}\\right) \\cup \\left(\\frac{\\pi}{2}, \\frac{2\\pi}{3}\\right) \\cup \\left(\\frac{4\\pi}{3}, 2\\pi\\right); \\; \\text{(c) Local Min: } x = \\frac{2\\pi}{3}; \\; \\text{Local Max: } x = \\frac{4\\pi}{3} \\text{ (plus endpoints } 0, 2\\pi\\text{)}",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "title": "Solve f'(x) = 0 in [0, 2*pi]",
+      "mathExpression": "\\sin x = 1 \\implies x = \\frac{\\pi}{2}; \\quad \\cos x = -\\frac{1}{2} \\implies x = \\frac{2\\pi}{3}, \\; \\frac{4\\pi}{3}",
+      "explanation": "Set each trigonometric factor equal to zero on [0, 2*pi].",
+      "why": "Critical points in the interior are zeros of f'."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Sign Analysis",
+      "mathExpression": "\\sin x - 1 \\le 0 \\text{ always, so } \\text{sign}(f') = -\\text{sign}(2\\cos x + 1) \\text{ for } x \\ne \\frac{\\pi}{2}",
+      "explanation": "On (0, pi/2) and (pi/2, 2pi/3), 2cos x + 1 > 0 so f' < 0. On (2pi/3, 4pi/3), 2cos x + 1 < 0 so f' > 0. On (4pi/3, 2pi), 2cos x + 1 > 0 so f' < 0.",
+      "why": "Careful sign tracking of (sin x - 1) <= 0 prevents sign errors."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Classify Extrema",
+      "mathExpression": "x = \\frac{2\\pi}{3}: \\text{Local Min}; \\quad x = \\frac{4\\pi}{3}: \\text{Local Max}; \\quad x = \\frac{\\pi}{2}: \\text{Neither}",
+      "explanation": "No sign change occurs at x = pi/2. Also on [0, 2pi], x = 0 is a local max and x = 2pi is a local min.",
+      "why": "First Derivative Test plus closed-interval endpoints."
+    }
+  ],
+  "sympyVerification": {
+    "operation": "algebraic_equivalence",
+    "type": "algebraic_equivalence",
+    "expression": "(sin(x) - 1)*(2*cos(x) + 1)",
+    "expected": "2*sin(x)*cos(x) + sin(x) - 2*cos(x) - 1",
+    "variable": "x"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "id": "ch04-applications-of-derivatives/4.3-monotonic-functions-and-the-first-derivative-test/solutions/ex-38",
+  "chapter": "ch04",
+  "section": "4.3",
+  "type": "solution",
+  "title": "Fractional Power Function g(x) = x^(2/3)(x + 5)",
+  "exerciseReference": "Section 4.3, Exercise 38",
+  "originalTopic": "First Derivative Test with Fractional Exponents",
+  "difficulty": "tier2",
+  "status": "verified",
+  "tags": [
+    "fractional-exponent",
+    "cusp",
+    "local-extrema"
+  ],
+  "author": "Muhammad Abdullah Athar",
+  "problemStatement": "Find the open intervals of increase and decrease and all local and absolute extrema for g(x) = x^(2/3)(x + 5).",
+  "finalAnswer": "\\text{Inc: } (-\\infty, -2) \\cup (0, \\infty), \\; \\text{Dec: } (-2, 0); \\; \\text{Local Max: } 3\\cdot 2^{2/3} \\text{ at } x = -2; \\; \\text{Local Min: } 0 \\text{ at } x = 0; \\; \\text{No Abs Extrema}",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "title": "Expand and Differentiate",
+      "mathExpression": "g(x) = x^{5/3} + 5x^{2/3} \\implies g'(x) = \\frac{5}{3}x^{2/3} + \\frac{10}{3}x^{-1/3} = \\frac{5(x + 2)}{3x^{1/3}}",
+      "explanation": "Differentiate term by term and factor.",
+      "why": "Critical points are x = -2 and x = 0."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Sign Analysis",
+      "mathExpression": "(-\\infty, -2): (+); \\quad (-2, 0): (-); \\quad (0, \\infty): (+)",
+      "explanation": "Test x = -8, -1, 1: g'(-8) > 0, g'(-1) < 0, g'(1) > 0.",
+      "why": "g' changes sign at both x = -2 and x = 0."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Evaluate Extrema",
+      "mathExpression": "g(-2) = 3\\sqrt[3]{4} \\text{ (Local Max)}; \\quad g(0) = 0 \\text{ (Local Min)}",
+      "explanation": "As x -> +-inf, g(x) -> +-inf, so there are no absolute extrema.",
+      "why": "First Derivative Test with a cusp at x = 0."
+    }
+  ],
+  "sympyVerification": {
+    "operation": "derivative",
+    "type": "derivative",
+    "expression": "x**(5/3) + 5*x**(2/3)",
+    "expected": "5*(x + 2)/(3*x**(1/3))",
+    "variable": "x"
+  }
+}

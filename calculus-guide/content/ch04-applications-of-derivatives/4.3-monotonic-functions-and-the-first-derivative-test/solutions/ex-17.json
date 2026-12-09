@@ -1,0 +1,43 @@
+{
+  "id": "ch04-applications-of-derivatives/4.3-monotonic-functions-and-the-first-derivative-test/solutions/ex-17",
+  "chapter": "ch04",
+  "section": "4.3",
+  "type": "solution",
+  "title": "Extrema of a Piecewise Graph with Jump Discontinuity",
+  "exerciseReference": "Section 4.3, Exercise 17",
+  "originalTopic": "Graphical Analysis of Monotonicity and Extrema",
+  "difficulty": "tier1",
+  "status": "verified",
+  "tags": [
+    "graph-analysis",
+    "discontinuity",
+    "local-extrema",
+    "absolute-extrema"
+  ],
+  "author": "Muhammad Abdullah Athar",
+  "problemStatement": "For the piecewise graph y = f(x) on [-4, 4] with points (-4, -1), (-3, 0) [inflection], (-1, 2) [corner], (0.5, -1) [corner], (2, 1) [closed], an open circle at (2, -2), and (4, 3), find (a) intervals of increase/decrease, and (b) local and absolute extreme values.",
+  "finalAnswer": "\\text{(a) Inc: } (-4, -1) \\cup (0.5, 2) \\cup (2, 4), \\; \\text{Dec: } (-1, 0.5); \\; \\text{(b) Abs/Local Max: } 3 \\text{ at } x = 4; \\; \\text{Local Max: } 2 \\text{ at } x = -1, \\; 1 \\text{ at } x = 2; \\; \\text{Local Min: } -1 \\text{ at } x = -4, 0.5; \\; \\text{No Abs Min}",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "title": "Determine Monotonic Intervals",
+      "mathExpression": "\\text{Inc: } (-4, -1), \\; (0.5, 2), \\; (2, 4); \\quad \\text{Dec: } (-1, 0.5)",
+      "explanation": "The curve rises on (-4, -1) (flattening momentarily at x = -3), falls on (-1, 0.5), and rises on (0.5, 2) and (2, 4).",
+      "why": "A single horizontal tangent at x = -3 does not break strict increase."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Identify Local Extrema",
+      "mathExpression": "\\text{Local Max: } f(-1)=2, \\; f(2)=1, \\; f(4)=3; \\quad \\text{Local Min: } f(-4)=-1, \\; f(0.5)=-1",
+      "explanation": "At x = 2, f(2) = 1 is greater than nearby values to its left and nearby values to its right (which are near -2), so (2, 1) is a local maximum.",
+      "why": "Check both sides of the jump discontinuity at x = 2 against the definition of a local extremum."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Check Absolute Extrema",
+      "mathExpression": "\\text{Abs Max} = 3 \\text{ at } x = 4; \\quad \\text{No Absolute Minimum}",
+      "explanation": "Because of the open circle at (2, -2), f(x) approaches -2 without attaining it, while all attained values are >= -1.",
+      "why": "An unattained infimum means no absolute minimum exists."
+    }
+  ]
+}

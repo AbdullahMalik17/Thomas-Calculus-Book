@@ -1,0 +1,49 @@
+{
+  "id": "ch04-applications-of-derivatives/4.3-monotonic-functions-and-the-first-derivative-test/solutions/ex-07",
+  "chapter": "ch04",
+  "section": "4.3",
+  "type": "solution",
+  "title": "Rational Derivative with Excluded Point and Squared Factor",
+  "exerciseReference": "Section 4.3, Exercise 7",
+  "originalTopic": "Monotonicity and First Derivative Test from f'(x)",
+  "difficulty": "tier1",
+  "status": "verified",
+  "tags": [
+    "rational-derivative",
+    "critical-points",
+    "first-derivative-test"
+  ],
+  "author": "Muhammad Abdullah Athar",
+  "problemStatement": "Let f'(x) = x^2(x - 1)/(x + 2) for x != -2 (where -2 is not in the domain of f). Find (a) critical points, (b) open intervals of increase and decrease, and (c) local extrema locations.",
+  "finalAnswer": "\\text{(a) } x = 0, 1; \\; \\text{(b) Inc: } (-\\infty, -2) \\cup (1, \\infty), \\; \\text{Dec: } (-2, 0) \\cup (0, 1); \\; \\text{(c) Local Min at } x = 1, \\; \\text{No Local Max}",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "title": "Identify Critical Points and Partition Points",
+      "mathExpression": "f'(x) = 0 \\implies x = 0, \\; 1; \\quad \\text{Undefined at } x = -2 \\text{ (not in domain)}",
+      "explanation": "Zeros of the numerator give x = 0 and x = 1. Since x = -2 is excluded from f's domain, it is a partition point but not a critical point.",
+      "why": "Critical points must belong to the domain of f."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Determine Signs on Subintervals",
+      "mathExpression": "(-\\infty, -2): (+); \\; (-2, 0): (-); \\; (0, 1): (-); \\; (1, \\infty): (+)",
+      "explanation": "Since x^2 > 0 for x != 0, the sign of f'(x) matches (x - 1)/(x + 2). Test x = -3, -1, 1/2, 2.",
+      "why": "Partitioning by both critical points and discontinuities ensures constant sign on each subinterval."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Classify Local Extrema",
+      "mathExpression": "x = 0: (- \\to -) \\text{ Neither}; \\; x = 1: (- \\to +) \\text{ Local Min}",
+      "explanation": "f' does not change sign at x = 0, and changes from - to + at x = 1. x = -2 is not in the domain.",
+      "why": "Local extrema can only occur at interior domain points where f' changes sign."
+    }
+  ],
+  "sympyVerification": {
+    "operation": "algebraic_equivalence",
+    "type": "algebraic_equivalence",
+    "expression": "x**2*(x - 1)/(x + 2)",
+    "expected": "(x**3 - x**2)/(x + 2)",
+    "variable": "x"
+  }
+}

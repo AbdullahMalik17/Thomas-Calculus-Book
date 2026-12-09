@@ -1,0 +1,49 @@
+{
+  "id": "ch04-applications-of-derivatives/4.3-monotonic-functions-and-the-first-derivative-test/solutions/ex-71",
+  "chapter": "ch04",
+  "section": "4.3",
+  "type": "solution",
+  "title": "Determining Quadratic Coefficients for Absolute Maximum at (1, 2)",
+  "exerciseReference": "Section 4.3, Exercise 71",
+  "originalTopic": "Inverse Extremum Problem",
+  "difficulty": "tier3",
+  "status": "verified",
+  "tags": [
+    "quadratic",
+    "parameters",
+    "absolute-extrema"
+  ],
+  "author": "Muhammad Abdullah Athar",
+  "problemStatement": "Find the constants a and b such that f(x) = ax^2 + bx has an absolute maximum at (1, 2).",
+  "finalAnswer": "a = -2, \\; b = 4",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "title": "Apply Point Condition f(1) = 2",
+      "mathExpression": "f(1) = a(1)^2 + b(1) = a + b = 2",
+      "explanation": "The graph passes through (1, 2).",
+      "why": "Provides the first linear equation in a and b."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Apply Critical Point Condition f'(1) = 0",
+      "mathExpression": "f'(x) = 2ax + b \\implies f'(1) = 2a + b = 0",
+      "explanation": "An absolute maximum of a differentiable function on R must be a critical point.",
+      "why": "Fermat's Theorem."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Solve System and Verify Maximum",
+      "mathExpression": "a = -2, \\; b = 4 \\implies f(x) = -2x^2 + 4x",
+      "explanation": "Subtracting a + b = 2 from 2a + b = 0 gives a = -2 < 0 (confirming downward-opening parabola / absolute max) and b = 4.",
+      "why": "Check a < 0 to ensure (1, 2) is a maximum rather than a minimum."
+    }
+  ],
+  "sympyVerification": {
+    "operation": "derivative",
+    "type": "derivative",
+    "expression": "-2*x**2 + 4*x",
+    "expected": "-4*x + 4",
+    "variable": "x"
+  }
+}

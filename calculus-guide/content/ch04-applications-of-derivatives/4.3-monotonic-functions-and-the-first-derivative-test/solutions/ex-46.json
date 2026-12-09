@@ -1,0 +1,50 @@
+{
+  "id": "ch04-applications-of-derivatives/4.3-monotonic-functions-and-the-first-derivative-test/solutions/ex-46",
+  "chapter": "ch04",
+  "section": "4.3",
+  "type": "solution",
+  "title": "Extrema of f(t) = t^3 - 3t^2 on (-inf, 3]",
+  "exerciseReference": "Section 4.3, Exercise 46",
+  "originalTopic": "Extrema of Cubics on Half-Open Intervals",
+  "difficulty": "tier1",
+  "status": "verified",
+  "tags": [
+    "cubic",
+    "restricted-domain",
+    "local-extrema",
+    "absolute-extrema"
+  ],
+  "author": "Muhammad Abdullah Athar",
+  "problemStatement": "For f(t) = t^3 - 3t^2 on (-inf, 3], find (a) all local extreme values and (b) any absolute extreme values.",
+  "finalAnswer": "\\text{(a) Local Max: } 0 \\text{ at } t = 0, 3; \\; \\text{Local Min: } -4 \\text{ at } t = 2; \\; \\text{(b) Abs Max: } 0 \\text{ at } t = 0, 3; \\; \\text{No Abs Min}",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "title": "Find Critical Points",
+      "mathExpression": "f'(t) = 3t^2 - 6t = 3t(t - 2) = 0 \\implies t = 0, 2 \\in (-\\infty, 3)",
+      "explanation": "Both critical points lie in the interior of (-inf, 3].",
+      "why": "Differentiate and factor."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Sign Chart on (-inf, 3]",
+      "mathExpression": "(-\\infty, 0): f' > 0; \\; (0, 2): f' < 0; \\; (2, 3): f' > 0",
+      "explanation": "Local max at t = 0 (f(0) = 0) and right endpoint t = 3 (f(3) = 0); local min at t = 2 (f(2) = -4).",
+      "why": "First Derivative Test plus right endpoint."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Absolute Extrema",
+      "mathExpression": "f(t) = t^2(t - 3) \\le 0 \\text{ for } t \\le 3 \\implies \\text{Abs Max} = 0; \\quad \\lim_{t\\to -\\infty} f(t) = -\\infty \\implies \\text{No Abs Min}",
+      "explanation": "Factoring f(t) = t^2(t - 3) shows f(t) <= 0 on (-inf, 3], so 0 is the global maximum, while f is unbounded below as t -> -inf.",
+      "why": "Check global sign and end behavior on the restricted domain."
+    }
+  ],
+  "sympyVerification": {
+    "operation": "derivative",
+    "type": "derivative",
+    "expression": "t**3 - 3*t**2",
+    "expected": "3*t**2 - 6*t",
+    "variable": "t"
+  }
+}

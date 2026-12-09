@@ -1,0 +1,50 @@
+{
+  "id": "ch04-applications-of-derivatives/4.3-monotonic-functions-and-the-first-derivative-test/solutions/ex-41",
+  "chapter": "ch04",
+  "section": "4.3",
+  "type": "solution",
+  "title": "Extrema of f(x) = 2x - x^2 on (-inf, 2]",
+  "exerciseReference": "Section 4.3, Exercise 41",
+  "originalTopic": "Extrema on Half-Open Intervals",
+  "difficulty": "tier1",
+  "status": "verified",
+  "tags": [
+    "quadratic",
+    "restricted-domain",
+    "local-extrema",
+    "absolute-extrema"
+  ],
+  "author": "Muhammad Abdullah Athar",
+  "problemStatement": "For f(x) = 2x - x^2 on (-inf, 2], find (a) all local extreme values and where they occur, and (b) which extreme values, if any, are absolute.",
+  "finalAnswer": "\\text{(a) Local Max: } 1 \\text{ at } x = 1; \\; \\text{Local Min: } 0 \\text{ at } x = 2; \\; \\text{(b) Abs Max: } 1 \\text{ at } x = 1; \\; \\text{No Abs Min}",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "title": "Differentiate and Find Critical Point",
+      "mathExpression": "f'(x) = 2 - 2x = 0 \\implies x = 1 \\in (-\\infty, 2)",
+      "explanation": "Compute f'(x) and check that x = 1 lies in the domain.",
+      "why": "Critical points inside the domain plus endpoints are candidates."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Sign Analysis on (-inf, 2]",
+      "mathExpression": "(-\\infty, 1): f' > 0 \\text{ (Inc)}; \\quad (1, 2): f' < 0 \\text{ (Dec)}",
+      "explanation": "f rises to x = 1 and falls to the right endpoint x = 2.",
+      "why": "Local max at x = 1 (f(1) = 1); local min at right endpoint x = 2 (f(2) = 0)."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Check Absolute Extrema",
+      "mathExpression": "\\text{Abs Max} = 1 \\text{ at } x = 1; \\quad \\text{No Abs Min (} f(x) \\to -\\infty \\text{ as } x \\to -\\infty\\text{)}",
+      "explanation": "Compare values and end behavior.",
+      "why": "Global maximum is attained, global minimum is not."
+    }
+  ],
+  "sympyVerification": {
+    "operation": "derivative",
+    "type": "derivative",
+    "expression": "2*x - x**2",
+    "expected": "2 - 2*x",
+    "variable": "x"
+  }
+}

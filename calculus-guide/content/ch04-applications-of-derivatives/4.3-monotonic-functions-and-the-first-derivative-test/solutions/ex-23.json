@@ -1,0 +1,49 @@
+{
+  "id": "ch04-applications-of-derivatives/4.3-monotonic-functions-and-the-first-derivative-test/solutions/ex-23",
+  "chapter": "ch04",
+  "section": "4.3",
+  "type": "solution",
+  "title": "Monotonicity and Extrema of f(u) = 3u^2 - 4u^3",
+  "exerciseReference": "Section 4.3, Exercise 23",
+  "originalTopic": "First Derivative Test on Cubic Polynomials",
+  "difficulty": "tier1",
+  "status": "verified",
+  "tags": [
+    "cubic",
+    "monotonicity",
+    "first-derivative-test"
+  ],
+  "author": "Muhammad Abdullah Athar",
+  "problemStatement": "Find the open intervals where f(u) = 3u^2 - 4u^3 is increasing or decreasing, and identify all local and absolute extrema.",
+  "finalAnswer": "\\text{Inc: } (0, 1/2), \\; \\text{Dec: } (-\\infty, 0) \\cup (1/2, \\infty); \\; \\text{Local Min: } 0 \\text{ at } u = 0; \\; \\text{Local Max: } 1/4 \\text{ at } u = 1/2; \\; \\text{No Abs Extrema}",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "title": "Differentiate and Factor",
+      "mathExpression": "f'(u) = 6u - 12u^2 = 6u(1 - 2u) = 0 \\implies u = 0, \\; u = \\frac{1}{2}",
+      "explanation": "Factor 6u from f'(u).",
+      "why": "Locate critical points."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Sign Analysis",
+      "mathExpression": "(-\\infty, 0): (-); \\quad (0, 1/2): (+); \\quad (1/2, \\infty): (-)",
+      "explanation": "Test u = -1, 1/4, 1.",
+      "why": "Determine monotonic intervals."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Evaluate Extrema",
+      "mathExpression": "f(0) = 0 \\text{ (Local Min)}; \\quad f(1/2) = \\frac{3}{4} - \\frac{1}{2} = \\frac{1}{4} \\text{ (Local Max)}",
+      "explanation": "No absolute extrema as f(u) -> +-inf when u -> -+inf.",
+      "why": "Cubic polynomial end behavior."
+    }
+  ],
+  "sympyVerification": {
+    "operation": "derivative",
+    "type": "derivative",
+    "expression": "3*u**2 - 4*u**3",
+    "expected": "6*u - 12*u**2",
+    "variable": "u"
+  }
+}

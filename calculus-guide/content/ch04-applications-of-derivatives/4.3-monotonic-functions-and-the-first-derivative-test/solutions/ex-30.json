@@ -1,0 +1,49 @@
+{
+  "id": "ch04-applications-of-derivatives/4.3-monotonic-functions-and-the-first-derivative-test/solutions/ex-30",
+  "chapter": "ch04",
+  "section": "4.3",
+  "type": "solution",
+  "title": "Degree-5 Polynomial K(t) = 15t^3 - t^5",
+  "exerciseReference": "Section 4.3, Exercise 30",
+  "originalTopic": "First Derivative Test on Higher-Degree Polynomials",
+  "difficulty": "tier2",
+  "status": "verified",
+  "tags": [
+    "polynomial",
+    "monotonicity",
+    "local-extrema"
+  ],
+  "author": "Muhammad Abdullah Athar",
+  "problemStatement": "Find the open intervals of increase and decrease and all local and absolute extrema for K(t) = 15t^3 - t^5.",
+  "finalAnswer": "\\text{Inc: } (-3, 0) \\cup (0, 3) \\text{ (or } (-3, 3)\\text{)}, \\; \\text{Dec: } (-\\infty, -3) \\cup (3, \\infty); \\; \\text{Local Min: } -162 \\text{ at } t = -3; \\; \\text{Local Max: } 162 \\text{ at } t = 3; \\; \\text{No Abs Extrema}",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "title": "Differentiate and Factor",
+      "mathExpression": "K'(t) = 45t^2 - 5t^4 = 5t^2(9 - t^2) = 5t^2(3 - t)(3 + t) = 0 \\implies t = -3, 0, 3",
+      "explanation": "Factor out 5t^2 and factor 9 - t^2.",
+      "why": "Critical points at t = -3, 0, 3."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Sign Chart",
+      "mathExpression": "(-\\infty, -3): (-); \\; (-3, 0): (+); \\; (0, 3): (+); \\; (3, \\infty): (-)",
+      "explanation": "Because 5t^2 >= 0, K'(t) has the same sign as 9 - t^2 for t != 0.",
+      "why": "t = 0 is a critical point with no sign change."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Evaluate Extrema",
+      "mathExpression": "K(-3) = -162 \\text{ (Local Min)}; \\quad K(3) = 162 \\text{ (Local Max)}",
+      "explanation": "No extremum at t = 0, and no absolute extrema since K is an odd-degree polynomial.",
+      "why": "First Derivative Test."
+    }
+  ],
+  "sympyVerification": {
+    "operation": "derivative",
+    "type": "derivative",
+    "expression": "15*t**3 - t**5",
+    "expected": "45*t**2 - 5*t**4",
+    "variable": "t"
+  }
+}

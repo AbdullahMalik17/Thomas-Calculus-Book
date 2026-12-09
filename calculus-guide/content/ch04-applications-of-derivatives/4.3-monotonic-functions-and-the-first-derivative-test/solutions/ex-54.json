@@ -1,0 +1,49 @@
+{
+  "id": "ch04-applications-of-derivatives/4.3-monotonic-functions-and-the-first-derivative-test/solutions/ex-54",
+  "chapter": "ch04",
+  "section": "4.3",
+  "type": "solution",
+  "title": "Local Extrema of f(x) = sin(x) - cos(x) on [0, 2pi]",
+  "exerciseReference": "Section 4.3, Exercise 54",
+  "originalTopic": "First Derivative Test on Trigonometric Functions",
+  "difficulty": "tier2",
+  "status": "verified",
+  "tags": [
+    "trigonometric",
+    "closed-interval",
+    "local-extrema"
+  ],
+  "author": "Muhammad Abdullah Athar",
+  "problemStatement": "Find all local extreme values of f(x) = sin x - cos x on [0, 2*pi] and where they occur.",
+  "finalAnswer": "\\text{Local Max: } \\sqrt{2} \\text{ at } x = 3\\pi/4, \\; -1 \\text{ at } x = 2\\pi; \\; \\text{Local Min: } -1 \\text{ at } x = 0, \\; -\\sqrt{2} \\text{ at } x = 7\\pi/4",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "title": "Differentiate and Solve",
+      "mathExpression": "f'(x) = \\cos x + \\sin x = 0 \\implies \\tan x = -1 \\implies x = \\frac{3\\pi}{4}, \\frac{7\\pi}{4}",
+      "explanation": "Set cos x + sin x = 0 in (0, 2*pi).",
+      "why": "Critical points in (0, 2*pi)."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Sign Analysis",
+      "mathExpression": "(0, \\frac{3\\pi}{4}): (+); \\; (\\frac{3\\pi}{4}, \\frac{7\\pi}{4}): (-); \\; (\\frac{7\\pi}{4}, 2\\pi): (+)",
+      "explanation": "Test x = pi/4, pi, 15pi/8.",
+      "why": "Identify sign transitions."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Evaluate Local Extrema",
+      "mathExpression": "f(0) = -1 \\text{ (Min)}, \\; f(\\tfrac{3\\pi}{4}) = \\sqrt{2} \\text{ (Max)}, \\; f(\\tfrac{7\\pi}{4}) = -\\sqrt{2} \\text{ (Min)}, \\; f(2\\pi) = -1 \\text{ (Max)}",
+      "explanation": "Include endpoints x = 0 and x = 2*pi.",
+      "why": "First Derivative Test."
+    }
+  ],
+  "sympyVerification": {
+    "operation": "derivative",
+    "type": "derivative",
+    "expression": "sin(x) - cos(x)",
+    "expected": "cos(x) + sin(x)",
+    "variable": "x"
+  }
+}

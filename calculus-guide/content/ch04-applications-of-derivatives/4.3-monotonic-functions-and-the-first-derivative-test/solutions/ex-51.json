@@ -1,0 +1,49 @@
+{
+  "id": "ch04-applications-of-derivatives/4.3-monotonic-functions-and-the-first-derivative-test/solutions/ex-51",
+  "chapter": "ch04",
+  "section": "4.3",
+  "type": "solution",
+  "title": "Rational Function g(x) = (x - 2)/(x^2 - 1) on [0, 1)",
+  "exerciseReference": "Section 4.3, Exercise 51",
+  "originalTopic": "Extrema on Half-Open Intervals",
+  "difficulty": "tier2",
+  "status": "verified",
+  "tags": [
+    "rational-function",
+    "quotient-rule",
+    "restricted-domain"
+  ],
+  "author": "Muhammad Abdullah Athar",
+  "problemStatement": "For g(x) = (x - 2)/(x^2 - 1) on [0, 1), find (a) all local extreme values and (b) any absolute extreme values.",
+  "finalAnswer": "\\text{(a) Local Max: } 2 \\text{ at } x = 0; \\; \\text{Local Min: } \\frac{2 + \\sqrt{3}}{2} \\text{ at } x = 2 - \\sqrt{3}; \\; \\text{(b) Abs Min: } \\frac{2 + \\sqrt{3}}{2} \\text{ at } x = 2 - \\sqrt{3}; \\; \\text{No Abs Max}",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "title": "Differentiate via Quotient Rule",
+      "mathExpression": "g'(x) = \\frac{(x^2 - 1)(1) - (x - 2)(2x)}{(x^2 - 1)^2} = \\frac{-x^2 + 4x - 1}{(x^2 - 1)^2}",
+      "explanation": "Compute g'(x) and simplify the numerator.",
+      "why": "Solve -x^2 + 4x - 1 = 0: x = 2 +- sqrt(3)."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Check Critical Points in [0, 1)",
+      "mathExpression": "2 - \\sqrt{3} \\approx 0.268 \\in (0, 1); \\quad 2 + \\sqrt{3} > 1 \\notin [0, 1)",
+      "explanation": "Only x = 2 - sqrt(3) lies inside [0, 1).",
+      "why": "Verify which roots of g'(x) = 0 belong to the given domain."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Sign Analysis and Extrema",
+      "mathExpression": "g'(0) = -1 < 0 \\text{ on } (0, 2-\\sqrt{3}); \\; g'(0.5) > 0 \\text{ on } (2-\\sqrt{3}, 1)",
+      "explanation": "g has a local max at x = 0 (g(0) = 2), a local and absolute min at x = 2 - sqrt(3) with g(2 - sqrt(3)) = (2 + sqrt(3))/2 approx 1.866, and no absolute max since g(x) -> +inf as x -> 1^-.",
+      "why": "Exact evaluation and right-endpoint limit confirm the global minimum."
+    }
+  ],
+  "sympyVerification": {
+    "operation": "derivative",
+    "type": "derivative",
+    "expression": "(x - 2)/(x**2 - 1)",
+    "expected": "(-x**2 + 4*x - 1)/(x**2 - 1)**2",
+    "variable": "x"
+  }
+}

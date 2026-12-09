@@ -1,0 +1,49 @@
+{
+  "id": "ch04-applications-of-derivatives/4.3-monotonic-functions-and-the-first-derivative-test/solutions/ex-14",
+  "chapter": "ch04",
+  "section": "4.3",
+  "type": "solution",
+  "title": "Trigonometric Difference of Squares Derivative on [0, 2pi]",
+  "exerciseReference": "Section 4.3, Exercise 14",
+  "originalTopic": "Monotonicity and First Derivative Test from f'(x)",
+  "difficulty": "tier2",
+  "status": "verified",
+  "tags": [
+    "trigonometric",
+    "double-angle",
+    "first-derivative-test"
+  ],
+  "author": "Muhammad Abdullah Athar",
+  "problemStatement": "Given f'(x) = (sin x + cos x)(sin x - cos x) on [0, 2*pi], find (a) critical points, (b) open intervals of increase and decrease, and (c) local extrema locations.",
+  "finalAnswer": "\\text{(a) } x = \\frac{\\pi}{4}, \\frac{3\\pi}{4}, \\frac{5\\pi}{4}, \\frac{7\\pi}{4}; \\; \\text{(b) Inc: } \\left(\\frac{\\pi}{4}, \\frac{3\\pi}{4}\\right) \\cup \\left(\\frac{5\\pi}{4}, \\frac{7\\pi}{4}\\right), \\; \\text{Dec: } \\left(0, \\frac{\\pi}{4}\\right) \\cup \\left(\\frac{3\\pi}{4}, \\frac{5\\pi}{4}\\right) \\cup \\left(\\frac{7\\pi}{4}, 2\\pi\\right); \\; \\text{(c) Local Min: } \\frac{\\pi}{4}, \\frac{5\\pi}{4}; \\; \\text{Local Max: } \\frac{3\\pi}{4}, \\frac{7\\pi}{4}",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "title": "Simplify f'(x) Using Trig Identity",
+      "mathExpression": "f'(x) = \\sin^2 x - \\cos^2 x = -\\cos(2x)",
+      "explanation": "Multiply the conjugate factors and apply cos(2x) = cos^2 x - sin^2 x.",
+      "why": "Rewriting as -cos(2x) makes root-finding and sign testing immediate."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Find Critical Points on (0, 2*pi)",
+      "mathExpression": "\\cos(2x) = 0 \\implies 2x = \\frac{\\pi}{2}, \\frac{3\\pi}{2}, \\frac{5\\pi}{2}, \\frac{7\\pi}{2} \\implies x = \\frac{\\pi}{4}, \\frac{3\\pi}{4}, \\frac{5\\pi}{4}, \\frac{7\\pi}{4}",
+      "explanation": "Solve cos(2x) = 0 for 0 < 2x < 4*pi.",
+      "why": "All four roots lie inside (0, 2*pi)."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Sign Analysis and Classification",
+      "mathExpression": "(- \\text{ on } (0, \\frac{\\pi}{4})), (+ \\text{ on } (\\frac{\\pi}{4}, \\frac{3\\pi}{4})), (- \\text{ on } (\\frac{3\\pi}{4}, \\frac{5\\pi}{4})), (+ \\text{ on } (\\frac{5\\pi}{4}, \\frac{7\\pi}{4})), (- \\text{ on } (\\frac{7\\pi}{4}, 2\\pi))",
+      "explanation": "Local minima occur at x = pi/4, 5pi/4 (and endpoint 2pi); local maxima occur at x = 3pi/4, 7pi/4 (and endpoint 0).",
+      "why": "First Derivative Test on alternating sign intervals."
+    }
+  ],
+  "sympyVerification": {
+    "operation": "algebraic_equivalence",
+    "type": "algebraic_equivalence",
+    "expression": "(sin(x) + cos(x))*(sin(x) - cos(x))",
+    "expected": "-cos(2*x)",
+    "variable": "x"
+  }
+}

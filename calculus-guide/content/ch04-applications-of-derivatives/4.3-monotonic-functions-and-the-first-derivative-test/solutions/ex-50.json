@@ -1,0 +1,49 @@
+{
+  "id": "ch04-applications-of-derivatives/4.3-monotonic-functions-and-the-first-derivative-test/solutions/ex-50",
+  "chapter": "ch04",
+  "section": "4.3",
+  "type": "solution",
+  "title": "Radical Function f(x) = sqrt(x^2 - 2x - 3) on [3, inf)",
+  "exerciseReference": "Section 4.3, Exercise 50",
+  "originalTopic": "Extrema on Half-Open Intervals",
+  "difficulty": "tier2",
+  "status": "verified",
+  "tags": [
+    "radical",
+    "restricted-domain",
+    "monotonic"
+  ],
+  "author": "Muhammad Abdullah Athar",
+  "problemStatement": "For f(x) = sqrt(x^2 - 2x - 3) on [3, inf), find (a) all local extreme values and (b) any absolute extreme values.",
+  "finalAnswer": "\\text{(a) Local Min: } 0 \\text{ at } x = 3; \\; \\text{(b) Abs Min: } 0 \\text{ at } x = 3; \\; \\text{No Abs Max}",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "title": "Differentiate on (3, inf)",
+      "mathExpression": "f'(x) = \\frac{x - 1}{\\sqrt{x^2 - 2x - 3}}",
+      "explanation": "Differentiate using the chain rule.",
+      "why": "For x > 3, both x - 1 > 0 and x^2 - 2x - 3 = (x - 3)(x + 1) > 0."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Analyze Sign",
+      "mathExpression": "f'(x) > 0 \\text{ for all } x > 3",
+      "explanation": "No interior critical points exist in (3, inf); f is strictly increasing on [3, inf).",
+      "why": "Positive derivative implies strict increase."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Endpoint Extremum",
+      "mathExpression": "f(3) = 0 \\text{ (Local & Abs Min)}; \\quad \\text{No Abs Max (} f(x) \\to \\infty\\text{)}",
+      "explanation": "Left endpoint x = 3 gives the global minimum.",
+      "why": "Monotonicity on [3, inf)."
+    }
+  ],
+  "sympyVerification": {
+    "operation": "derivative",
+    "type": "derivative",
+    "expression": "sqrt(x**2 - 2*x - 3)",
+    "expected": "(x - 1)/sqrt(x**2 - 2*x - 3)",
+    "variable": "x"
+  }
+}

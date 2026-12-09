@@ -1,0 +1,49 @@
+{
+  "id": "ch04-applications-of-derivatives/4.3-monotonic-functions-and-the-first-derivative-test/solutions/ex-63",
+  "chapter": "ch04",
+  "section": "4.3",
+  "type": "solution",
+  "title": "Endpoint Local Extrema of h(theta) = 3*cos(theta/2) on [0, 2pi]",
+  "exerciseReference": "Section 4.3, Exercise 63",
+  "originalTopic": "Endpoint Extrema via Derivative Sign",
+  "difficulty": "tier3",
+  "status": "verified",
+  "tags": [
+    "trigonometric",
+    "endpoints",
+    "theory"
+  ],
+  "author": "Muhammad Abdullah Athar",
+  "problemStatement": "Show that h(theta) = 3*cos(theta/2) on [0, 2*pi] has local extreme values at theta = 0 and theta = 2*pi, and classify each extremum.",
+  "finalAnswer": "\\text{Local Max: } 3 \\text{ at } \\theta = 0; \\; \\text{Local Min: } -3 \\text{ at } \\theta = 2\\pi",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "title": "Differentiate h(theta)",
+      "mathExpression": "h'(\\theta) = -\\frac{3}{2}\\sin\\left(\\frac{\\theta}{2}\\right)",
+      "explanation": "Apply the chain rule.",
+      "why": "Analyze the sign of h' on (0, 2*pi)."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Check Sign on (0, 2*pi)",
+      "mathExpression": "0 < \\frac{\\theta}{2} < \\pi \\implies \\sin\\left(\\frac{\\theta}{2}\\right) > 0 \\implies h'(\\theta) < 0",
+      "explanation": "h is strictly decreasing on the entire interval [0, 2*pi].",
+      "why": "A strictly decreasing function on [a, b] attains its max at a and min at b."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Classify Endpoint Extrema",
+      "mathExpression": "h(0) = 3 \\text{ (Local & Abs Max)}; \\quad h(2\\pi) = -3 \\text{ (Local & Abs Min)}",
+      "explanation": "Since h decreases from theta = 0 to theta = 2*pi, theta = 0 is a local maximum and theta = 2*pi is a local minimum.",
+      "why": "First Derivative Test for endpoints."
+    }
+  ],
+  "sympyVerification": {
+    "operation": "derivative",
+    "type": "derivative",
+    "expression": "3*cos(theta/2)",
+    "expected": "-3*sin(theta/2)/2",
+    "variable": "theta"
+  }
+}

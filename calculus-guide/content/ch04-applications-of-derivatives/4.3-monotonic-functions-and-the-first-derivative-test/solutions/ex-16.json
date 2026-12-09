@@ -1,0 +1,43 @@
+{
+  "id": "ch04-applications-of-derivatives/4.3-monotonic-functions-and-the-first-derivative-test/solutions/ex-16",
+  "chapter": "ch04",
+  "section": "4.3",
+  "type": "solution",
+  "title": "Monotonicity and Extrema from a Graph with a Cusp at x = 1",
+  "exerciseReference": "Section 4.3, Exercise 16",
+  "originalTopic": "Graphical Analysis of Monotonicity and Extrema",
+  "difficulty": "tier1",
+  "status": "verified",
+  "tags": [
+    "graph-analysis",
+    "cusp",
+    "local-extrema",
+    "absolute-extrema"
+  ],
+  "author": "Muhammad Abdullah Athar",
+  "problemStatement": "For the continuous curve y = f(x) on [-4, 4] passing through (-4, 0), (-3, 1), (-1, -1), (1, 1) [sharp corner], (2, 0), and (4, 2), find (a) intervals of increase and decrease, and (b) all local and absolute extreme values.",
+  "finalAnswer": "\\text{(a) Inc: } (-4, -3) \\cup (-1, 1) \\cup (2, 4), \\; \\text{Dec: } (-3, -1) \\cup (1, 2); \\; \\text{(b) Abs Max: } 2 \\text{ at } x = 4; \\; \\text{Local Max: } 1 \\text{ at } x = -3, 1; \\; \\text{Abs Min: } -1 \\text{ at } x = -1; \\; \\text{Local Min: } 0 \\text{ at } x = -4, 2",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "title": "Identify Monotonic Intervals",
+      "mathExpression": "\\text{Inc: } (-4, -3), (-1, 1), (2, 4); \\quad \\text{Dec: } (-3, -1), (1, 2)",
+      "explanation": "Observe the rising and falling segments across [-4, 4].",
+      "why": "Monotonicity is read directly from the direction of the graph."
+    },
+    {
+      "stepNumber": 2,
+      "title": "List Local Extrema",
+      "mathExpression": "\\text{Local Max: } (-3, 1), (1, 1), (4, 2); \\quad \\text{Local Min: } (-4, 0), (-1, -1), (2, 0)",
+      "explanation": "Note that the sharp corner at (1, 1) is still a local maximum.",
+      "why": "Local extrema can occur at corners/cusps as well as smooth peaks and endpoints."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Identify Absolute Extrema",
+      "mathExpression": "\\text{Abs Max} = 2 \\text{ at } x = 4; \\quad \\text{Abs Min} = -1 \\text{ at } x = -1",
+      "explanation": "Compare all y-values on the closed interval [-4, 4].",
+      "why": "Global maximum and minimum values on [-4, 4]."
+    }
+  ]
+}
