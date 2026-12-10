@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Applications of Derivatives in the Era of AI &amp; Data Science</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    /* =========================================================
+       3-Layer Design Token System
+       ========================================================= */
+    :root {
+      /* Layer 1: Primitives */
+      --primitive-bg-950: #090b10;
+      --primitive-bg-900: #111521;
+      --primitive-bg-800: #1a2033;
+      --primitive-border-subtle: rgba(255, 255, 255, 0.08);
+      --primitive-border-strong: rgba(255, 255, 255, 0.16);
+      --primitive-indigo-400: #818cf8;
+      --primitive-cyan-400: #22d3ee;
+      --primitive-emerald-400: #34d399;
+      --primitive-amber-400: #fbbf24;
+      --primitive-rose-400: #fb7185;
+      --primitive-text-100: #f8fafc;
+      --primitive-text-300: #cbd5e1;
+      --primitive-text-400: #94a3b8;
+      --primitive-gradient-primary: linear-gradient(135deg, #22d3ee 0%, #818cf8 55%, #c084fc 100%);
+      --primitive-gradient-glow: radial-gradient(circle at 80% 15%, rgba(34, 211, 238, 0.14), transparent 50%),
+                                 radial-gradient(circle at 15% 85%, rgba(129, 140, 248, 0.14), transparent 50%);
+
+      /* Layer 2: Semantic Tokens */
+      --color-background: var(--primitive-bg-950);
+      --color-surface: var(--primitive-bg-900);
+      --color-surface-elevated: var(--primitive-bg-800);
+      --color-primary: var(--primitive-cyan-400);
+      --color-secondary: var(--primitive-indigo-400);
+      --color-accent: var(--primitive-emerald-400);
+      --color-warning: var(--primitive-amber-400);
+      --color-danger: var(--primitive-rose-400);
+      --color-text: var(--primitive-text-100);
+      --color-text-muted: var(--primitive-text-300);
+      --color-text-dim: var(--primitive-text-400);
+      --color-border: var(--primitive-border-subtle);
+      --color-border-strong: var(--primitive-border-strong);
+
+      /* Layer 3: Component & Typography Tokens */
+      --slide-bg: var(--color-background);
+      --typography-font-heading: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+      --typography-font-body: 'Inter', system-ui, -apple-system, sans-serif;
+      --typography-font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --radius-card: 16px;
+      --radius-pill: 999px;
+      --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: var(--slide-bg);
+      color: var(--color-text);
+      font-family: var(--typography-font-body);
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 16:9 Aspect Ratio Container */
+    .slide-deck {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    @media (min-width: 769px) {
+      .slide-deck {
+        max-width: calc(100vh * 16 / 9);
+        max-height: calc(100vw * 9 / 16);
+        margin: auto;
+        position: absolute;
+        inset: 0;
+      }
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      padding: clamp(28px, 4vw, 56px) clamp(32px, 5vw, 72px) clamp(64px, 7vh, 84px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: var(--slide-bg);
+      background-image: var(--primitive-gradient-glow);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: opacity 0.45s var(--ease-out-expo), transform 0.45s var(--ease-out-expo), visibility 0.45s;
+      overflow: hidden;
+    }
+
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .slide-content {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: clamp(14px, 2vh, 24px);
+      overflow: hidden;
+    }
+
+    .slide-content.centered {
+      align-items: center;
+      text-align: center;
+    }
+
+    /* Typography */
+    .eyebrow {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--color-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .eyebrow-pill {
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(34, 211, 238, 0.1);
+      border: 1px solid rgba(34, 211, 238, 0.28);
+    }
+
+    h1, h2, h3 {
+      font-family: var(--typography-font-heading);
+      letter-spacing: -0.03em;
+      text-wrap: balance;
+    }
+
+    .hero-title {
+      font-size: clamp(2.4rem, 4.8vw, 4.4rem);
+      line-height: 1.06;
+      background: var(--primitive-gradient-primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      max-width: 18ch;
+    }
+
+    .slide-headline {
+      font-size: clamp(1.85rem, 3.3vw, 3rem);
+      line-height: 1.1;
+      color: var(--color-text);
+    }
+
+    .slide-subtitle {
+      font-size: clamp(1rem, 1.4vw, 1.25rem);
+      color: var(--color-text-muted);
+      line-height: 1.5;
+      max-width: 64ch;
+    }
+
+    .kpi-number {
+      font-family: var(--typography-font-heading);
+      font-size: clamp(2.5rem, 4.5vw, 4rem);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+      background: var(--primitive-gradient-primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Layout Patterns */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(16px, 2.5vw, 32px);
+      align-items: stretch;
+    }
+
+    .grid-split {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: clamp(18px, 2.8vw, 36px);
+      align-items: center;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(14px, 2vw, 24px);
+    }
+
+    .grid-5 {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+
+    /* Cards & Surfaces */
+    .card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-card);
+      padding: clamp(16px, 2.2vw, 26px);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card-elevated {
+      background: var(--color-surface-elevated);
+      border: 1px solid var(--color-border-strong);
+      border-radius: var(--radius-card);
+      padding: clamp(16px, 2.2vw, 26px);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card-title {
+      font-family: var(--typography-font-heading);
+      font-size: clamp(1rem, 1.35vw, 1.25rem);
+      color: var(--color-text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-body {
+      font-size: clamp(0.88rem, 1.15vw, 1.02rem);
+      color: var(--color-text-muted);
+      line-height: 1.5;
+    }
+
+    .tag {
+      font-family: var(--typography-font-mono);
+      font-size: 0.72rem;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: rgba(129, 140, 248, 0.14);
+      color: var(--color-secondary);
+      border: 1px solid rgba(129, 140, 248, 0.3);
+      width: fit-content;
+    }
+
+    .tag-emerald {
+      background: rgba(52, 211, 153, 0.12);
+      color: var(--color-accent);
+      border-color: rgba(52, 211, 153, 0.3);
+    }
+
+    .tag-amber {
+      background: rgba(251, 191, 36, 0.12);
+      color: var(--color-warning);
+      border-color: rgba(251, 191, 36, 0.3);
+    }
+
+    .math-box {
+      font-family: var(--typography-font-mono);
+      font-size: clamp(0.88rem, 1.15vw, 1.05rem);
+      background: rgba(255, 255, 255, 0.04);
+      border-left: 3px solid var(--color-primary);
+      padding: 12px 16px;
+      border-radius: 0 10px 10px 0;
+      color: var(--color-text);
+      line-height: 1.5;
+    }
+
+    .bullet-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .bullet-list li {
+      position: relative;
+      padding-left: 18px;
+      font-size: clamp(0.9rem, 1.2vw, 1.06rem);
+      color: var(--color-text-muted);
+      line-height: 1.45;
+    }
+
+    .bullet-list li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--color-primary);
+      font-weight: 700;
+    }
+
+    .bullet-list strong {
+      color: var(--color-text);
+    }
+
+    /* Chart Container */
+    .chart-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-card);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      height: clamp(260px, 44vh, 390px);
+    }
+
+    .chart-caption {
+      font-size: 0.8rem;
+      color: var(--color-text-dim);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .chart-wrap {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+    }
+
+    /* Mapping Table */
+    .map-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: clamp(0.84rem, 1.1vw, 0.98rem);
+    }
+
+    .map-table th {
+      text-align: left;
+      padding: 12px 14px;
+      color: var(--color-primary);
+      font-family: var(--typography-font-heading);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border-bottom: 1px solid var(--color-border-strong);
+    }
+
+    .map-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--color-border);
+      color: var(--color-text-muted);
+      vertical-align: top;
+    }
+
+    .map-table td:first-child {
+      color: var(--color-text);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .map-table td code {
+      font-family: var(--typography-font-mono);
+      color: var(--color-primary);
+      font-size: 0.9em;
+    }
+
+    /* Navigation & Progress */
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: var(--primitive-gradient-primary);
+      transition: width 0.35s var(--ease-out-expo);
+      z-index: 1000;
+    }
+
+    .nav-controls {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(17, 21, 33, 0.85);
+      border: 1px solid var(--color-border-strong);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+    }
+
+    .nav-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--color-border);
+      color: var(--color-text);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 15px;
+      display: grid;
+      place-items: center;
+      transition: background 0.2s;
+    }
+
+    .nav-btn:hover {
+      background: rgba(34, 211, 238, 0.2);
+      border-color: var(--color-primary);
+    }
+
+    .slide-counter {
+      font-family: var(--typography-font-mono);
+      font-variant-numeric: tabular-nums;
+      color: var(--color-text-muted);
+      font-size: 0.82rem;
+      min-width: 58px;
+      text-align: center;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 900px) {
+      .grid-2, .grid-split, .grid-3, .grid-5 {
+        grid-template-columns: 1fr;
+      }
+      .chart-card {
+        height: 220px;
+      }
+    }
+
+    /* Print / PDF Export */
+    @media print {
+      body { overflow: visible; background: var(--color-background); }
+      .slide-deck { position: static; max-width: none; max-height: none; height: auto; overflow: visible; }
+      .slide {
+        position: relative;
+        opacity: 1 !important;
+        visibility: visible !important;
+        transform: none !important;
+        page-break-after: always;
+        height: 100vh;
+      }
+      .nav-controls, .progress-bar { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <div class="slide-deck">
+
+    <!-- SLIDE 1: Title -->
+    <section class="slide active">
+      <div class="slide-content centered">
+        <span class="eyebrow eyebrow-pill">Thomas' Calculus · Chapter 4 (4.1–4.5) → Modern AI</span>
+        <h1 class="hero-title">Applications of Derivatives in the Era of AI &amp; Data Science</h1>
+        <p class="slide-subtitle">
+          How extreme values, the Mean Value Theorem, monotonicity, concavity, and applied optimization power every neural network and statistical model.
+        </p>
+        <div class="grid-3" style="width: min(820px, 100%); margin-top: 8px;">
+          <div class="card" style="text-align: left;">
+            <span class="tag">4.1 – 4.2</span>
+            <div class="card-title">Extrema &amp; MVT</div>
+            <div class="card-body">Critical points, loss landscapes &amp; Lipschitz bounds.</div>
+          </div>
+          <div class="card" style="text-align: left;">
+            <span class="tag tag-emerald">4.3 – 4.4</span>
+            <div class="card-title">1st &amp; 2nd Derivatives</div>
+            <div class="card-body">Gradient descent, convexity &amp; Hessian curvature.</div>
+          </div>
+          <div class="card" style="text-align: left;">
+            <span class="tag tag-amber">4.5</span>
+            <div class="card-title">Optimization</div>
+            <div class="card-body">MSE, regularization, MLE &amp; SVM margins.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: Why Derivatives Matter in AI -->
+    <section class="slide">
+      <div class="slide-content">
+        <span class="eyebrow">01 · The Big Picture</span>
+        <h2 class="slide-headline">Every AI Model Learns by Solving a Calculus Problem</h2>
+        <p class="slide-subtitle">
+          Training a model means finding parameters θ that minimize a loss function L(θ). Without derivatives, modern machine learning cannot navigate high-dimensional parameter spaces.
+        </p>
+        <div class="grid-3">
+          <div class="card-elevated">
+            <div class="kpi-number">L'(θ) = 0</div>
+            <div class="card-title">Stationary Points</div>
+            <div class="card-body">Fermat's Theorem (4.1) identifies candidate optima where the gradient vanishes.</div>
+          </div>
+          <div class="card-elevated">
+            <div class="kpi-number">−η ∇L</div>
+            <div class="card-title">Descent Direction</div>
+            <div class="card-body">Monotonicity (4.3) guarantees moving opposite to the derivative reduces error.</div>
+          </div>
+          <div class="card-elevated">
+            <div class="kpi-number">L''(θ) &gt; 0</div>
+            <div class="card-title">Curvature &amp; Stability</div>
+            <div class="card-body">Concavity (4.4) distinguishes true minima from saddle points and tunes step size.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: Section 4.1 -> Extrema & Loss Landscapes -->
+    <section class="slide">
+      <div class="slide-content">
+        <span class="eyebrow">02 · Section 4.1 — Extreme Values</span>
+        <h2 class="slide-headline">Global vs. Local Minima in Neural Loss Landscapes</h2>
+        <div class="grid-split">
+          <div style="display: flex; flex-direction: column; gap: 14px;">
+            <div class="card">
+              <span class="tag">Thomas' Calculus 4.1</span>
+              <ul class="bullet-list">
+                <li><strong>Extreme Value Theorem:</strong> Continuous f on closed [a, b] attains global max &amp; min.</li>
+                <li><strong>Critical Points:</strong> Interior points where <strong>f'(c) = 0</strong> or f'(c) is undefined.</li>
+                <li><strong>AI Pitfall:</strong> Non-smooth activations like <strong>ReLU(x) = max(0, x)</strong> have undefined derivative at x = 0!</li>
+              </ul>
+            </div>
+            <div class="math-box">
+              Training Goal:  θ* = argmin<sub>θ ∈ Θ</sub> L(θ)   where   ∇L(θ*) = 0
+            </div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-caption">
+              <span><strong>Non-Convex Loss Landscape L(θ)</strong></span>
+              <span>Critical points: θ = −1.4, 0, 1.6</span>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="lossLandscapeChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: Section 4.2 -> Mean Value Theorem -->
+    <section class="slide">
+      <div class="slide-content">
+        <span class="eyebrow">03 · Section 4.2 — The Mean Value Theorem</span>
+        <h2 class="slide-headline">Bounding Model Stability with the Mean Value Theorem</h2>
+        <div class="grid-2">
+          <div class="card-elevated">
+            <span class="tag">Calculus Foundation</span>
+            <div class="card-title">Theorem 4 (MVT) &amp; Lipschitz Bounds</div>
+            <div class="math-box">
+              (f(b) − f(a)) / (b − a) = f'(c)  ⇒  |f(x) − f(y)| ≤ K · |x − y|
+            </div>
+            <p class="card-body">
+              If the derivative is bounded everywhere (|f'(c)| ≤ K), the function's output cannot jump faster than K times the input change.
+            </p>
+          </div>
+          <div class="card-elevated">
+            <span class="tag tag-emerald">AI &amp; Data Science Impact</span>
+            <div class="card-title">Where MVT Protects Modern Models</div>
+            <ul class="bullet-list">
+              <li><strong>Gradient Clipping:</strong> Caps |∇L| ≤ K to stop exploding gradients in RNNs &amp; Transformers.</li>
+              <li><strong>Adversarial Robustness:</strong> Small input noise δx shifts predictions by at most K·‖δx‖.</li>
+              <li><strong>Wasserstein GANs:</strong> Enforce 1-Lipschitz critics so training converges smoothly.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: Section 4.3 -> Monotonicity & Gradient Descent -->
+    <section class="slide">
+      <div class="slide-content">
+        <span class="eyebrow">04 · Section 4.3 — Monotonicity &amp; First Derivative Test</span>
+        <h2 class="slide-headline">Gradient Descent: The First Derivative Test in Motion</h2>
+        <div class="grid-split">
+          <div style="display: flex; flex-direction: column; gap: 14px;">
+            <div class="card">
+              <span class="tag tag-emerald">Algorithmic Bridge</span>
+              <ul class="bullet-list">
+                <li><strong>Corollary 3:</strong> If f'(x) &gt; 0, f increases; if f'(x) &lt; 0, f decreases.</li>
+                <li><strong>Update Rule:</strong> Move opposite to f'(θ) to guarantee descent.</li>
+                <li><strong>Learning Rate η:</strong> Too small = slow; too large = overshoots minimum.</li>
+              </ul>
+            </div>
+            <div class="math-box">
+              θ<sub>t+1</sub> = θ<sub>t</sub> − η · L'(θ<sub>t</sub>)
+            </div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-caption">
+              <span><strong>Training Loss vs. Epochs by Learning Rate (η)</strong></span>
+              <span>Target: L(θ) → 0</span>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="gdChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: Section 4.4 -> Concavity & Second Derivative -->
+    <section class="slide">
+      <div class="slide-content">
+        <span class="eyebrow">05 · Section 4.4 — Concavity &amp; Second Derivative Test</span>
+        <h2 class="slide-headline">Curvature (f'') Separates Easy Problems from Hard Ones</h2>
+        <div class="grid-split">
+          <div style="display: flex; flex-direction: column; gap: 14px;">
+            <div class="card">
+              <span class="tag">Concave Up = Convex</span>
+              <ul class="bullet-list">
+                <li><strong>f''(x) &gt; 0 Everywhere:</strong> Guarantees any local minimum is the <strong>global minimum</strong> (e.g., Linear &amp; Logistic Regression).</li>
+                <li><strong>Inflection Points:</strong> Where f'' changes sign — in deep nets, marks flat plateaus and saddle transitions.</li>
+                <li><strong>2nd-Order Optimizers:</strong> Newton's Method &amp; Adam adapt step size using curvature.</li>
+              </ul>
+            </div>
+            <div class="math-box">
+              Newton Step:  θ<sub>t+1</sub> = θ<sub>t</sub> − L'(θ<sub>t</sub>) / L''(θ<sub>t</sub>)
+            </div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-caption">
+              <span><strong>Convex (f'' &gt; 0) vs. Inflection Curve (f'' changes sign)</strong></span>
+              <span>Blue: Global Min · Amber: Inflection</span>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="concavityChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: Section 4.5 -> Applied Optimization in Data Science -->
+    <section class="slide">
+      <div class="slide-content">
+        <span class="eyebrow">06 · Section 4.5 — Applied Optimization</span>
+        <h2 class="slide-headline">Three Pillars of Applied Optimization in Data Science</h2>
+        <div class="grid-3">
+          <div class="card-elevated">
+            <span class="tag">Regression &amp; Regularization</span>
+            <div class="card-title">Ridge (L2) Loss</div>
+            <div class="math-box" style="font-size: 0.84rem;">
+              min<sub>w</sub> ‖y − Xw‖² + λ‖w‖²
+            </div>
+            <p class="card-body">
+              Balances data fit against model complexity (bias–variance tradeoff) using a smooth, strictly convex penalty.
+            </p>
+          </div>
+          <div class="card-elevated">
+            <span class="tag tag-emerald">Statistical Inference</span>
+            <div class="card-title">Maximum Likelihood (MLE)</div>
+            <div class="math-box" style="font-size: 0.84rem;">
+              d/dθ [ log P(Data | θ) ] = 0
+            </div>
+            <p class="card-body">
+              Fits Logistic Regression &amp; Gaussian parameters by maximizing log-likelihood via critical points.
+            </p>
+          </div>
+          <div class="card-elevated">
+            <span class="tag tag-amber">Constrained Geometry</span>
+            <div class="card-title">Support Vector Machines</div>
+            <div class="math-box" style="font-size: 0.84rem;">
+              min ½‖w‖²  s.t.  y<sub>i</sub>(w·x<sub>i</sub>+b) ≥ 1
+            </div>
+            <p class="card-body">
+              Maximizes classification margin width 2/‖w‖—a direct cousin of Section 4.5 geometry problems.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: Worked Case Study -->
+    <section class="slide">
+      <div class="slide-content">
+        <span class="eyebrow">07 · Worked Case Study (Ch. 4.1–4.5 Combined)</span>
+        <h2 class="slide-headline">Deriving Optimal Linear Regression Weight from Scratch</h2>
+        <div class="grid-2">
+          <div class="card">
+            <span class="tag">Step-by-Step Calculus</span>
+            <ul class="bullet-list">
+              <li><strong>1. Objective (4.5):</strong> Minimize MSE L(w) = (1/n) Σ (y<sub>i</sub> − w x<sub>i</sub>)²</li>
+              <li><strong>2. First Derivative (4.1):</strong> L'(w) = (−2/n) Σ x<sub>i</sub>(y<sub>i</sub> − w x<sub>i</sub>) = 0</li>
+              <li><strong>3. Critical Point:</strong> w* = (Σ x<sub>i</sub> y<sub>i</sub>) / (Σ x<sub>i</sub>²)</li>
+              <li><strong>4. Second Derivative Test (4.4):</strong> L''(w) = (2/n) Σ x<sub>i</sub>² &gt; 0 ⇒ <strong>Global Minimum!</strong></li>
+            </ul>
+          </div>
+          <div class="chart-card">
+            <div class="chart-caption">
+              <span><strong>MSE Parabola L(w) for Sample Dataset</strong></span>
+              <span>Minimum at w* = 2.0</span>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="mseChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: Chapter 4 -> AI Synthesis Map -->
+    <section class="slide">
+      <div class="slide-content">
+        <span class="eyebrow">08 · Curriculum Synthesis</span>
+        <h2 class="slide-headline">From Thomas' Calculus Ch. 4 to Modern AI Systems</h2>
+        <div class="card" style="padding: 10px 18px;">
+          <table class="map-table">
+            <thead>
+              <tr>
+                <th>Section</th>
+                <th>Calculus Concept</th>
+                <th>AI &amp; Data Science Equivalent</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>4.1 Extrema</td>
+                <td>Critical points <code>f'(c) = 0</code> or undefined</td>
+                <td>Stationary points in loss; ReLU kinks at <code>x = 0</code></td>
+              </tr>
+              <tr>
+                <td>4.2 MVT</td>
+                <td><code>|f(b)−f(a)| ≤ K|b−a|</code> via bounded <code>f'</code></td>
+                <td>Gradient clipping, Lipschitz GANs &amp; robustness</td>
+              </tr>
+              <tr>
+                <td>4.3 Monotonicity</td>
+                <td>Sign of <code>f'</code> determines increase/decrease</td>
+                <td>Gradient Descent: <code>θ ← θ − η∇L(θ)</code></td>
+              </tr>
+              <tr>
+                <td>4.4 Concavity</td>
+                <td><code>f'' &gt; 0</code> concave up; inflection points</td>
+                <td>Convexity guarantees, Hessian, Newton &amp; Adam</td>
+              </tr>
+              <tr>
+                <td>4.5 Optimization</td>
+                <td>Objective + constraints → global optimum</td>
+                <td>Regularized loss, MLE, and SVM margin maximization</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: Closing -->
+    <section class="slide">
+      <div class="slide-content centered">
+        <span class="eyebrow eyebrow-pill">Key Takeaway</span>
+        <h2 class="hero-title" style="font-size: clamp(2.1rem, 4.2vw, 3.8rem);">Calculus Is the Engine Under the AI Hood</h2>
+        <p class="slide-subtitle">
+          Every epoch of deep learning, every fitted regression line, and every optimal decision boundary is Chapter 4 in action—scaling 1D derivatives to billions of parameters.
+        </p>
+        <div class="math-box" style="border-left-color: var(--color-accent);">
+          Next Step: Extending f'(x) → Partial Derivatives ∇f(x) (Multivariable Calculus)
+        </div>
+        <p style="font-size: 0.85rem; color: var(--color-text-dim); margin-top: 8px;">
+          Use ← / → or Space to navigate · Press Ctrl+P to export PDF
+        </p>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Navigation Controls -->
+  <div class="nav-controls">
+    <button class="nav-btn" onclick="prevSlide()" aria-label="Previous slide">←</button>
+    <span class="slide-counter"><span id="current">01</span> / <span id="total">10</span></span>
+    <button class="nav-btn" onclick="nextSlide()" aria-label="Next slide">→</button>
+  </div>
+
+  <script>
+    // Slide navigation
+    let current = 1;
+    const slides = document.querySelectorAll('.slide');
+    const total = slides.length;
+    document.getElementById('total').textContent = String(total).padStart(2, '0');
+
+    function showSlide(n) {
+      if (n < 1) n = 1;
+      if (n > total) n = total;
+      current = n;
+      slides.forEach((s, i) => s.classList.toggle('active', i === n - 1));
+      document.getElementById('current').textContent = String(n).padStart(2, '0');
+      document.getElementById('progressBar').style.width = (n / total * 100) + '%';
+    }
+
+    function nextSlide() { showSlide(current + 1); }
+    function prevSlide() { showSlide(current - 1); }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); nextSlide(); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); prevSlide(); }
+      if (e.key === 'Home') { e.preventDefault(); showSlide(1); }
+      if (e.key === 'End') { e.preventDefault(); showSlide(total); }
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.nav-controls') && !e.target.closest('canvas')) nextSlide();
+    });
+
+    showSlide(1);
+
+    // Shared Chart.js defaults
+    const gridColor = 'rgba(255, 255, 255, 0.06)';
+    const tickColor = '#94a3b8';
+
+    // Chart 1: Non-Convex Loss Landscape (Slide 3)
+    const thetaVals = Array.from({ length: 41 }, (_, i) => (-2 + i * 0.1).toFixed(1));
+    const lossVals = thetaVals.map(x => {
+      const t = parseFloat(x);
+      return +(0.35 * Math.pow(t, 4) - 0.12 * Math.pow(t, 3) - 1.4 * Math.pow(t, 2) + 2.2).toFixed(3);
+    });
+    new Chart(document.getElementById('lossLandscapeChart'), {
+      type: 'line',
+      data: {
+        labels: thetaVals,
+        datasets: [{
+          label: 'Loss L(θ)',
+          data: lossVals,
+          borderColor: '#22d3ee',
+          backgroundColor: 'rgba(34, 211, 238, 0.12)',
+          borderWidth: 3,
+          pointRadius: (ctx) => {
+            const x = parseFloat(thetaVals[ctx.dataIndex]);
+            return (Math.abs(x - (-1.3)) < 0.06 || Math.abs(x - 0) < 0.06 || Math.abs(x - 1.6) < 0.06) ? 6 : 0;
+          },
+          pointBackgroundColor: '#fbbf24',
+          fill: true,
+          tension: 0.35
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { title: { display: true, text: 'Parameter θ', color: tickColor }, grid: { color: gridColor }, ticks: { color: tickColor, maxTicksLimit: 9 } },
+          y: { title: { display: true, text: 'Loss L(θ)', color: tickColor }, grid: { color: gridColor }, ticks: { color: tickColor } }
+        }
+      }
+    });
+
+    // Chart 2: Gradient Descent Learning Rates (Slide 5)
+    const epochs = ['0', '2', '4', '6', '8', '10', '12', '14', '16', '18', '20'];
+    new Chart(document.getElementById('gdChart'), {
+      type: 'line',
+      data: {
+        labels: epochs,
+        datasets: [
+          {
+            label: 'Optimal η',
+            data: [10, 6.4, 4.1, 2.6, 1.7, 1.1, 0.7, 0.45, 0.28, 0.18, 0.11],
+            borderColor: '#34d399',
+            borderWidth: 3,
+            tension: 0.35
+          },
+          {
+            label: 'Too Small η',
+            data: [10, 9.2, 8.5, 7.8, 7.2, 6.6, 6.1, 5.6, 5.2, 4.8, 4.4],
+            borderColor: '#818cf8',
+            borderWidth: 2,
+            borderDash: [6, 4],
+            tension: 0.35
+          },
+          {
+            label: 'Too Large η (Oscillating)',
+            data: [10, 7.5, 11.2, 6.8, 12.5, 8.1, 13.8, 9.5, 15.0, 11.2, 16.5],
+            borderColor: '#fb7185',
+            borderWidth: 2,
+            tension: 0.2
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { labels: { color: '#cbd5e1', boxWidth: 14 } } },
+        scales: {
+          x: { title: { display: true, text: 'Training Epoch', color: tickColor }, grid: { color: gridColor }, ticks: { color: tickColor } },
+          y: { title: { display: true, text: 'Loss', color: tickColor }, grid: { color: gridColor }, ticks: { color: tickColor } }
+        }
+      }
+    });
+
+    // Chart 3: Concavity Comparison (Slide 6)
+    const cx = Array.from({ length: 25 }, (_, i) => (-2.4 + i * 0.2).toFixed(1));
+    new Chart(document.getElementById('concavityChart'), {
+      type: 'line',
+      data: {
+        labels: cx,
+        datasets: [
+          {
+            label: "Convex: f'' > 0",
+            data: cx.map(v => +(0.6 * v * v + 0.5).toFixed(2)),
+            borderColor: '#22d3ee',
+            borderWidth: 3,
+            pointRadius: 0,
+            tension: 0.35
+          },
+          {
+            label: 'Inflection at x = 0',
+            data: cx.map(v => +(0.25 * Math.pow(v, 3) + 1.5).toFixed(2)),
+            borderColor: '#fbbf24',
+            borderWidth: 2.5,
+            pointRadius: (ctx) => cx[ctx.dataIndex] === '0.0' ? 6 : 0,
+            pointBackgroundColor: '#fbbf24',
+            tension: 0.35
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { labels: { color: '#cbd5e1', boxWidth: 14 } } },
+        scales: {
+          x: { title: { display: true, text: 'x', color: tickColor }, grid: { color: gridColor }, ticks: { color: tickColor, maxTicksLimit: 7 } },
+          y: { title: { display: true, text: 'f(x)', color: tickColor }, grid: { color: gridColor }, ticks: { color: tickColor } }
+        }
+      }
+    });
+
+    // Chart 4: MSE Parabola (Slide 8)
+    const wVals = Array.from({ length: 21 }, (_, i) => (0 + i * 0.2).toFixed(1));
+    new Chart(document.getElementById('mseChart'), {
+      type: 'line',
+      data: {
+        labels: wVals,
+        datasets: [{
+          label: 'MSE L(w)',
+          data: wVals.map(w => +(3.5 * Math.pow(parseFloat(w) - 2.0, 2) + 0.4).toFixed(2)),
+          borderColor: '#34d399',
+          backgroundColor: 'rgba(52, 211, 153, 0.12)',
+          borderWidth: 3,
+          fill: true,
+          pointRadius: (ctx) => wVals[ctx.dataIndex] === '2.0' ? 7 : 0,
+          pointBackgroundColor: '#22d3ee',
+          tension: 0.35
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { title: { display: true, text: 'Weight w', color: tickColor }, grid: { color: gridColor }, ticks: { color: tickColor, maxTicksLimit: 9 } },
+          y: { title: { display: true, text: 'Mean Squared Error', color: tickColor }, grid: { color: gridColor }, ticks: { color: tickColor } }
+        }
+      }
+    });
+  </script>
+</body>
+</html>
